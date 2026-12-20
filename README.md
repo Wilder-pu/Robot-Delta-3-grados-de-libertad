@@ -3,7 +3,7 @@
 Lazo abierto (paso a paso) frente a lazo cerrado con encoders en un robot delta de 3 GDL: Raspberry Pi 5 + STM32F407 (F4VE),
 drivers DM556, motores NEMA 23, encoders de 8000 cuentas/vuelta, IMU BNO055 y cámara USB como verdad de campo.
 
-> Estado: la base común (cámara y herramientas) está lista; las pruebas del artículo se empiezan desde cero en este repositorio.
+> Estado (20/12/2026): base común, controlador congelado y Fase 3 completas (512 corridas, 2 sesiones). Análisis preliminar en `analisis/salida/RESULTADOS.md`. Pendientes: ficha 0.5, sincronía LED 0.2, brecha cámara–encoders, Fase 4.
 > Lo medido antes está en `archivo_previo/` (no se versiona).
 
 ## Estructura
@@ -17,6 +17,10 @@ drivers DM556, motores NEMA 23, encoders de 8000 cuentas/vuelta, IMU BNO055 y c�
 | `protocolo/` | Plan de pruebas congelado y huellas SHA-256 del código. |
 | `documentos/`, `docs/` | Plan de artículos, cinemática, informes de sesión, pendientes heredados y notas de calibración. |
 | `archivo_previo/` | Resultados anteriores (local, ignorado por Git). |
+
+## Análisis de la Fase 3
+`python3 analisis/consolidar.py && python3 analisis/analisis.py` → tablas, ANOVA, Wilcoxon y figuras en `analisis/salida/`. Requiere `pandas scipy statsmodels matplotlib tabulate`.
+Los vídeos `.avi` (~2 GB) no se versionan (ver `.gitignore`); quedan solo en la Raspberry.
 
 ## Cómo se usa
 1. Detener el visor web de la Raspberry: `sudo systemctl stop delta-rpi5`. Despejar la zona y tener el paro a mano.

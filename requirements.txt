@@ -1,5 +1,8 @@
-numpy
-scipy
-opencv-python        # visión (en la Raspberry Pi: python3-opencv)
 matplotlib
+numpy
+opencv-python        # visión (en la Raspberry Pi: python3-opencv)
+pandas
 pyserial
+scipy
+statsmodels
+tabulate
