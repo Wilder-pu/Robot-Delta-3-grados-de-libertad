@@ -1,0 +1,13 @@
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2]).
+Verificación XY: [-2.561, -0.984] RMS 2.752
+Traceback (most recent call last):
+  File "/home/wilder/Documents/articulo_de_investigacion/codigo/pruebas/corrida.py", line 186, in <module>
+    main()
+    ~~~~^^
+  File "/home/wilder/Documents/articulo_de_investigacion/codigo/pruebas/corrida.py", line 137, in main
+    if np.hypot(*sesgo) > 1.0: raise RuntimeError(f"La calibración XY cambió (sesgo {sesgo.round(2).tolist()} mm > 1,0): recalibrar antes de la sesión.")
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: La calibración XY cambió (sesgo [-2.56, -0.98] mm > 1,0): recalibrar antes de la sesión.

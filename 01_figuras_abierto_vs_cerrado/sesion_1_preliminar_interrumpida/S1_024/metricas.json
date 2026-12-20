@@ -1,0 +1,25 @@
+{
+ "contorno_fk_mm": {
+  "rms": 2.3748,
+  "p95": 3.783,
+  "max": 4.0688,
+  "n": 128
+ },
+ "seguimiento_temporal_fk_mm": {
+  "rms": 3.5071,
+  "p95": 4.5044,
+  "max": 4.9092,
+  "n": 128
+ },
+ "deteccion_fraccion": 0.8473,
+ "contorno_camara_mm": {
+  "rms": 3.0419,
+  "p95": 5.7108,
+  "max": 6.3135,
+  "n": 31
+ },
+ "huecos_camara_en_movimiento": 20,
+ "latencia_camara_s": 0.17,
+ "error_camara_vs_fk_alineado_mm_rms": 2.4071,
+ "brecha_contorno_rms_mm": 0.6671
+}

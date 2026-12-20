@@ -1,0 +1,17 @@
+{
+ "creado_utc": "2026-12-17T01:35:59.163866+00:00",
+ "radio_mm": 50.0,
+ "figura": "cuadrado",
+ "lado_mm": 100.0,
+ "acel_mm_s2": 2000.0,
+ "z_mm": -350.0,
+ "vueltas": 2,
+ "pasadas": [
+  {
+   "exposicion": "auto",
+   "v_mm_s": 100.0,
+   "estado": "fallo_robot",
+   "motivo": "PARO pedido desde el visor"
+  }
+ ]
+}

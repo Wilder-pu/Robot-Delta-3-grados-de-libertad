@@ -1,0 +1,671 @@
+{
+ "plan": "../../protocolo/plan_corridas.csv",
+ "ganancias": {
+  "kpp": 10.0,
+  "kdp": 0.0,
+  "kpv": 0.0,
+  "kiv": 0.0,
+  "alfa": 0.4,
+  "beta": 0.1,
+  "slew": 40000.0,
+  "vmax": 2500.0
+ },
+ "corridas": [
+  {
+   "id": "S1_001",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1084,
+    "p95": 0.2111,
+    "max": 0.398,
+    "n": 375
+   },
+   "contorno_camara_mm": {
+    "rms": 0.3031,
+    "p95": 0.5633,
+    "max": 0.6902,
+    "n": 148
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 0.1947,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_002",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.139,
+    "p95": 0.2896,
+    "max": 0.392,
+    "n": 179
+   },
+   "contorno_camara_mm": {
+    "rms": 1.2288,
+    "p95": 2.9614,
+    "max": 3.7885,
+    "n": 71
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 1.0898,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_003",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.0799,
+    "p95": 3.3035,
+    "max": 3.9044,
+    "n": 125
+   },
+   "contorno_camara_mm": {
+    "rms": 1.9421,
+    "p95": 3.2817,
+    "max": 4.6377,
+    "n": 51
+   },
+   "latencia_camara_s": 0.165,
+   "brecha_contorno_rms_mm": -0.1378,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_004",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 1.7875,
+    "p95": 2.8281,
+    "max": 3.0259,
+    "n": 99
+   },
+   "contorno_camara_mm": {
+    "rms": 2.7453,
+    "p95": 5.7417,
+    "max": 5.985,
+    "n": 36
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 0.9578,
+   "deteccion_fraccion": 0.9832
+  },
+  {
+   "id": "S1_005",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.0195,
+    "p95": 3.3829,
+    "max": 3.5204,
+    "n": 163
+   },
+   "contorno_camara_mm": {
+    "rms": 1.8144,
+    "p95": 3.1504,
+    "max": 3.3032,
+    "n": 65
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": -0.2051,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_006",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 1.8585,
+    "p95": 3.2226,
+    "max": 3.456,
+    "n": 295
+   },
+   "contorno_camara_mm": {
+    "rms": 2.0272,
+    "p95": 3.4037,
+    "max": 4.5901,
+    "n": 118
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 0.1687,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_007",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1654,
+    "p95": 0.3337,
+    "max": 0.4329,
+    "n": 149
+   },
+   "contorno_camara_mm": {
+    "rms": 1.5201,
+    "p95": 3.3776,
+    "max": 3.822,
+    "n": 40
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 1.3547,
+   "deteccion_fraccion": 0.741
+  },
+  {
+   "id": "S1_008",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.262,
+    "p95": 0.5546,
+    "max": 0.7822,
+    "n": 118
+   },
+   "contorno_camara_mm": {
+    "rms": 1.9426,
+    "p95": 4.0679,
+    "max": 4.5637,
+    "n": 43
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 1.6806,
+   "deteccion_fraccion": 0.8389
+  },
+  {
+   "id": "S1_009",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1203,
+    "p95": 0.235,
+    "max": 0.3941,
+    "n": 223
+   },
+   "contorno_camara_mm": {
+    "rms": 1.5284,
+    "p95": 3.6198,
+    "max": 4.2182,
+    "n": 64
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 1.4081,
+   "deteccion_fraccion": 0.7602
+  },
+  {
+   "id": "S1_010",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.4249,
+    "p95": 0.8794,
+    "max": 1.0113,
+    "n": 74
+   },
+   "contorno_camara_mm": {
+    "rms": 2.2744,
+    "p95": 4.0994,
+    "max": 4.1673,
+    "n": 24
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 1.8495,
+   "deteccion_fraccion": 0.8603
+  },
+  {
+   "id": "S1_011",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1622,
+    "p95": 0.3193,
+    "max": 0.4329,
+    "n": 149
+   },
+   "contorno_camara_mm": {
+    "rms": 1.5182,
+    "p95": 3.3775,
+    "max": 4.2445,
+    "n": 38
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 1.356,
+   "deteccion_fraccion": 0.7048
+  },
+  {
+   "id": "S1_012",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2715,
+    "p95": 0.4675,
+    "max": 0.5756,
+    "n": 82
+   },
+   "contorno_camara_mm": {
+    "rms": 1.907,
+    "p95": 3.9383,
+    "max": 4.5891,
+    "n": 25
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 1.6355,
+   "deteccion_fraccion": 0.9386
+  },
+  {
+   "id": "S1_013",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2067,
+    "p95": 0.4096,
+    "max": 0.5779,
+    "n": 112
+   },
+   "contorno_camara_mm": {
+    "rms": 1.5182,
+    "p95": 3.5893,
+    "max": 3.7851,
+    "n": 21
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 1.3115,
+   "deteccion_fraccion": 0.811
+  },
+  {
+   "id": "S1_014",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.2745,
+    "p95": 3.8698,
+    "max": 4.0086,
+    "n": 82
+   },
+   "contorno_camara_mm": {
+    "rms": 3.2339,
+    "p95": 5.8574,
+    "max": 6.7437,
+    "n": 31
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 0.9594,
+   "deteccion_fraccion": 0.9825
+  },
+  {
+   "id": "S1_015",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2904,
+    "p95": 0.511,
+    "max": 0.5945,
+    "n": 73
+   },
+   "contorno_camara_mm": {
+    "rms": 2.3236,
+    "p95": 4.2011,
+    "max": 5.0632,
+    "n": 29
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 2.0332,
+   "deteccion_fraccion": 0.9677
+  },
+  {
+   "id": "S1_016",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.2544,
+    "p95": 0.4696,
+    "max": 0.5949,
+    "n": 94
+   },
+   "contorno_camara_mm": {
+    "rms": 1.8858,
+    "p95": 3.9404,
+    "max": 4.475,
+    "n": 32
+   },
+   "latencia_camara_s": 0.165,
+   "brecha_contorno_rms_mm": 1.6314,
+   "deteccion_fraccion": 0.9368
+  },
+  {
+   "id": "S1_017",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.162,
+    "p95": 0.3051,
+    "max": 0.3646,
+    "n": 163
+   },
+   "contorno_camara_mm": {
+    "rms": 1.5103,
+    "p95": 3.3885,
+    "max": 4.0949,
+    "n": 62
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 1.3483,
+   "deteccion_fraccion": 0.9756
+  },
+  {
+   "id": "S1_018",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.5563,
+    "p95": 3.9853,
+    "max": 4.598,
+    "n": 375
+   },
+   "contorno_camara_mm": {
+    "rms": 2.0894,
+    "p95": 3.5806,
+    "max": 4.7174,
+    "n": 151
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": -0.4669,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_019",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.6355,
+    "p95": 4.1097,
+    "max": 4.6663,
+    "n": 84
+   },
+   "contorno_camara_mm": {
+    "rms": 2.9861,
+    "p95": 5.4194,
+    "max": 5.6432,
+    "n": 29
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 0.3506,
+   "deteccion_fraccion": 0.9385
+  },
+  {
+   "id": "S1_020",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.3068,
+    "p95": 0.6395,
+    "max": 0.9039,
+    "n": 99
+   },
+   "contorno_camara_mm": {
+    "rms": 2.2393,
+    "p95": 3.7117,
+    "max": 4.5539,
+    "n": 36
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 1.9325,
+   "deteccion_fraccion": 0.9754
+  },
+  {
+   "id": "S1_021",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1408,
+    "p95": 0.2653,
+    "max": 0.3785,
+    "n": 250
+   },
+   "contorno_camara_mm": {
+    "rms": 1.0618,
+    "p95": 1.4025,
+    "max": 4.6119,
+    "n": 100
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 0.921,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_022",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1506,
+    "p95": 0.2961,
+    "max": 0.3798,
+    "n": 188
+   },
+   "contorno_camara_mm": {
+    "rms": 1.1921,
+    "p95": 3.0655,
+    "max": 3.7858,
+    "n": 75
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 1.0415,
+   "deteccion_fraccion": 0.9909
+  },
+  {
+   "id": "S1_023",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1341,
+    "p95": 0.2509,
+    "max": 0.3291,
+    "n": 217
+   },
+   "contorno_camara_mm": {
+    "rms": 1.2453,
+    "p95": 3.0613,
+    "max": 3.9202,
+    "n": 87
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 1.1112,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_024",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.3748,
+    "p95": 3.783,
+    "max": 4.0688,
+    "n": 128
+   },
+   "contorno_camara_mm": {
+    "rms": 3.0419,
+    "p95": 5.7108,
+    "max": 6.3135,
+    "n": 31
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 0.6671,
+   "deteccion_fraccion": 0.8473
+  },
+  {
+   "id": "S1_025",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.645,
+    "p95": 4.438,
+    "max": 4.6489,
+    "n": 109
+   },
+   "contorno_camara_mm": {
+    "rms": 3.3955,
+    "p95": 5.7801,
+    "max": 6.4693,
+    "n": 39
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 0.7505,
+   "deteccion_fraccion": 0.9603
+  },
+  {
+   "id": "S1_026",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.3909,
+    "p95": 4.2086,
+    "max": 4.3611,
+    "n": 197
+   },
+   "contorno_camara_mm": {
+    "rms": 3.0295,
+    "p95": 5.3248,
+    "max": 5.8705,
+    "n": 77
+   },
+   "latencia_camara_s": 0.185,
+   "brecha_contorno_rms_mm": 0.6386,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_027",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.6948,
+    "p95": 4.4833,
+    "max": 4.6606,
+    "n": 325
+   },
+   "contorno_camara_mm": {
+    "rms": 2.2831,
+    "p95": 4.7882,
+    "max": 5.3414,
+    "n": 131
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": -0.4117,
+   "deteccion_fraccion": 1.0
+  },
+  {
+   "id": "S1_028",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.104,
+    "p95": 0.2004,
+    "max": 0.2893,
+    "n": 298
+   },
+   "contorno_camara_mm": {
+    "rms": 1.3687,
+    "p95": 2.4956,
+    "max": 3.9691,
+    "n": 82
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 1.2647,
+   "deteccion_fraccion": 0.8119
+  },
+  {
+   "id": "S1_029",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.5209,
+    "p95": 4.0501,
+    "max": 4.2076,
+    "n": 223
+   },
+   "contorno_camara_mm": {
+    "rms": 2.702,
+    "p95": 5.5228,
+    "max": 5.9948,
+    "n": 64
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 0.1811,
+   "deteccion_fraccion": 0.7823
+  },
+  {
+   "id": "S1_030",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.5733,
+    "p95": 4.5528,
+    "max": 4.6314,
+    "n": 66
+   },
+   "contorno_camara_mm": {
+    "rms": 5.0521,
+    "p95": 7.0351,
+    "max": 7.58,
+    "n": 12
+   },
+   "latencia_camara_s": 0.165,
+   "brecha_contorno_rms_mm": 2.4788,
+   "deteccion_fraccion": 0.4478
+  },
+  {
+   "id": "S1_031",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 3.0107,
+    "p95": 4.736,
+    "max": 5.3268,
+    "n": 188
+   },
+   "contorno_camara_mm": {
+    "rms": 2.3994,
+    "p95": 4.5303,
+    "max": 5.1773,
+    "n": 70
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": -0.6113,
+   "deteccion_fraccion": 0.8377
+  },
+  {
+   "id": "S1_032",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 2.5625,
+    "p95": 4.5085,
+    "max": 4.7425,
+    "n": 295
+   },
+   "contorno_camara_mm": {
+    "rms": 2.9758,
+    "p95": 5.3339,
+    "max": 6.0049,
+    "n": 70
+   },
+   "latencia_camara_s": 0.175,
+   "brecha_contorno_rms_mm": 0.4133,
+   "deteccion_fraccion": 0.6569
+  },
+  {
+   "id": "S1_033",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.1231,
+    "p95": 0.2349,
+    "max": 0.3324,
+    "n": 223
+   },
+   "contorno_camara_mm": {
+    "rms": 1.6554,
+    "p95": 2.8124,
+    "max": 4.2947,
+    "n": 44
+   },
+   "latencia_camara_s": 0.18,
+   "brecha_contorno_rms_mm": 1.5323,
+   "deteccion_fraccion": 0.43
+  },
+  {
+   "id": "S1_034",
+   "estado": "completo",
+   "contorno_fk_mm": {
+    "rms": 0.4554,
+    "p95": 0.8693,
+    "max": 1.1361,
+    "n": 66
+   },
+   "contorno_camara_mm": {
+    "rms": 3.3323,
+    "p95": 5.327,
+    "max": 5.3912,
+    "n": 11
+   },
+   "latencia_camara_s": 0.17,
+   "brecha_contorno_rms_mm": 2.8769,
+   "deteccion_fraccion": 0.3582
+  },
+  {
+   "id": "S1_035",
+   "estado": "incompleto",
+   "contorno_fk_mm": null,
+   "contorno_camara_mm": null,
+   "latencia_camara_s": null,
+   "brecha_contorno_rms_mm": null,
+   "deteccion_fraccion": null
+  }
+ ],
+ "terminado_utc": "2026-12-18T02:26:09.594152+00:00"
+}

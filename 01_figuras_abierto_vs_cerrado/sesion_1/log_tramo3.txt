@@ -1,0 +1,560 @@
+  habilitando los drivers (ENA) antes del homing ...
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2]).
+Verificación XY: [-1.169, -1.007] RMS 1.554
+  residuo tras corregir (RMS mm): 0.181
+== S1_001: ya completa, se omite ==
+== S1_002: ya completa, se omite ==
+== S1_003: ya completa, se omite ==
+== S1_004: ya completa, se omite ==
+== S1_005: ya completa, se omite ==
+== S1_006: ya completa, se omite ==
+== S1_007: ya completa, se omite ==
+== S1_008: ya completa, se omite ==
+== S1_009: ya completa, se omite ==
+== S1_010: ya completa, se omite ==
+== S1_011: ya completa, se omite ==
+== S1_012: ya completa, se omite ==
+== S1_013: ya completa, se omite ==
+== S1_014: ya completa, se omite ==
+== S1_015: ya completa, se omite ==
+== S1_016: ya completa, se omite ==
+== S1_017: ya completa, se omite ==
+== S1_018: ya completa, se omite ==
+== S1_019: ya completa, se omite ==
+== S1_020: ya completa, se omite ==
+== S1_021: ya completa, se omite ==
+== S1_022: ya completa, se omite ==
+== S1_023: ya completa, se omite ==
+== S1_024: ya completa, se omite ==
+== S1_025: ya completa, se omite ==
+== S1_026: ya completa, se omite ==
+== S1_027: ya completa, se omite ==
+== S1_028: ya completa, se omite ==
+== S1_029: ya completa, se omite ==
+== S1_030: ya completa, se omite ==
+== S1_031: ya completa, se omite ==
+== S1_032: ya completa, se omite ==
+== S1_033: ya completa, se omite ==
+== S1_034: ya completa, se omite ==
+== S1_035: ya completa, se omite ==
+== S1_036: ya completa, se omite ==
+== S1_037: ya completa, se omite ==
+== S1_038: ya completa, se omite ==
+== S1_039: ya completa, se omite ==
+== S1_040: ya completa, se omite ==
+== S1_041: ya completa, se omite ==
+== S1_042: ya completa, se omite ==
+== S1_043: ya completa, se omite ==
+== S1_044: ya completa, se omite ==
+== S1_045: ya completa, se omite ==
+== S1_046: ya completa, se omite ==
+== S1_047: ya completa, se omite ==
+== S1_048: ya completa, se omite ==
+== S1_049: ya completa, se omite ==
+== S1_050: ya completa, se omite ==
+== S1_051: ya completa, se omite ==
+== S1_052: ya completa, se omite ==
+== S1_053: ya completa, se omite ==
+== S1_054: ya completa, se omite ==
+== S1_055: ya completa, se omite ==
+== S1_056: ya completa, se omite ==
+== S1_057: ya completa, se omite ==
+== S1_058: ya completa, se omite ==
+== S1_059: ya completa, se omite ==
+== S1_060: ya completa, se omite ==
+== S1_061: ya completa, se omite ==
+== S1_062: ya completa, se omite ==
+== S1_063: ya completa, se omite ==
+== S1_064: ya completa, se omite ==
+== S1_065: ya completa, se omite ==
+== S1_066: ya completa, se omite ==
+== S1_067: ya completa, se omite ==
+== S1_068: ya completa, se omite ==
+== S1_069: ya completa, se omite ==
+== S1_070: ya completa, se omite ==
+== S1_071: ya completa, se omite ==
+== S1_072: ya completa, se omite ==
+== S1_073: ya completa, se omite ==
+== S1_074: ya completa, se omite ==
+== S1_075: ya completa, se omite ==
+== S1_076: ya completa, se omite ==
+== S1_077: ya completa, se omite ==
+== S1_078: ya completa, se omite ==
+== S1_079: ya completa, se omite ==
+== S1_080: ya completa, se omite ==
+== S1_081: ya completa, se omite ==
+== S1_082: ya completa, se omite ==
+== S1_083: ya completa, se omite ==
+== S1_084: ya completa, se omite ==
+== S1_085: ya completa, se omite ==
+== S1_086: ya completa, se omite ==
+== S1_087: ya completa, se omite ==
+== S1_088: ya completa, se omite ==
+== S1_089: ya completa, se omite ==
+== S1_090: ya completa, se omite ==
+== S1_091: ya completa, se omite ==
+== S1_092: ya completa, se omite ==
+== S1_093: ya completa, se omite ==
+== S1_094: ya completa, se omite ==
+== S1_095: ya completa, se omite ==
+== S1_096: ya completa, se omite ==
+== S1_097: ya completa, se omite ==
+== S1_098: ya completa, se omite ==
+== S1_099: ya completa, se omite ==
+== S1_100: ya completa, se omite ==
+== S1_101: ya completa, se omite ==
+== S1_102: ya completa, se omite ==
+== S1_103: ya completa, se omite ==
+== S1_104: ya completa, se omite ==
+== S1_105: ya completa, se omite ==
+== S1_106: ya completa, se omite ==
+== S1_107: ya completa, se omite ==
+== S1_108: ya completa, se omite ==
+== S1_109: ya completa, se omite ==
+== S1_110: ya completa, se omite ==
+== S1_111: ya completa, se omite ==
+== S1_112: ya completa, se omite ==
+== S1_113: ya completa, se omite ==
+== S1_114: ya completa, se omite ==
+== S1_115: ya completa, se omite ==
+== S1_116: ya completa, se omite ==
+== S1_117: ya completa, se omite ==
+== S1_118: ya completa, se omite ==
+== S1_119: ya completa, se omite ==
+== S1_120: ya completa, se omite ==
+== S1_121: ya completa, se omite ==
+== S1_122: ya completa, se omite ==
+== S1_123: ya completa, se omite ==
+== S1_124: ya completa, se omite ==
+== S1_125: ya completa, se omite ==
+== S1_126: ya completa, se omite ==
+== S1_127: ya completa, se omite ==
+== S1_128: ya completa, se omite ==
+== S1_129: ya completa, se omite ==
+== S1_130: ya completa, se omite ==
+== S1_131: ya completa, se omite ==
+== S1_132: ya completa, se omite ==
+== S1_133: ya completa, se omite ==
+== S1_134: ya completa, se omite ==
+== S1_135: ya completa, se omite ==
+== S1_136: ya completa, se omite ==
+== S1_137: ya completa, se omite ==
+== S1_138: ya completa, se omite ==
+== S1_139: ya completa, se omite ==
+== S1_140: ya completa, se omite ==
+== S1_141: ya completa, se omite ==
+== S1_142: ya completa, se omite ==
+== S1_143: ya completa, se omite ==
+== S1_144: ya completa, se omite ==
+== S1_145: ya completa, se omite ==
+== S1_146: ya completa, se omite ==
+== S1_147: ya completa, se omite ==
+== S1_148: ya completa, se omite ==
+== S1_149: ya completa, se omite ==
+== S1_150: ya completa, se omite ==
+== S1_151: ya completa, se omite ==
+== S1_152: ya completa, se omite ==
+== S1_153: ya completa, se omite ==
+== S1_154: ya completa, se omite ==
+== S1_155: ya completa, se omite ==
+== S1_156: ya completa, se omite ==
+== S1_157: ya completa, se omite ==
+== S1_158: ya completa, se omite ==
+== S1_159: ya completa, se omite ==
+== S1_160: ya completa, se omite ==
+== S1_161: ya completa, se omite ==
+== S1_162: ya completa, se omite ==
+== S1_163: ya completa, se omite ==
+== S1_164: ya completa, se omite ==
+== S1_165: ya completa, se omite ==
+== S1_166: ya completa, se omite ==
+== S1_167: ya completa, se omite ==
+== S1_168: ya completa, se omite ==
+== S1_169: ya completa, se omite ==
+== S1_170: ya completa, se omite ==
+== S1_171: ya completa, se omite ==
+== S1_172: ya completa, se omite ==
+== S1_173: ya completa, se omite ==
+== S1_174: ya completa, se omite ==
+== S1_175: ya completa, se omite ==
+== S1_176: ya completa, se omite ==
+== S1_177: ya completa, se omite ==
+== S1_178: ya completa, se omite ==
+== S1_179: ya completa, se omite ==
+== S1_180: ya completa, se omite ==
+== S1_181: ya completa, se omite ==
+== S1_182: ya completa, se omite ==
+== S1_183: ya completa, se omite ==
+== S1_184: ya completa, se omite ==
+== S1_185: ya completa, se omite ==
+== S1_186: ya completa, se omite ==
+== S1_187: ya completa, se omite ==
+== S1_188: ya completa, se omite ==
+== S1_189: ya completa, se omite ==
+== S1_190: ya completa, se omite ==
+== S1_191: ya completa, se omite ==
+== S1_192: ya completa, se omite ==
+== S1_193: ya completa, se omite ==
+== S1_194: ya completa, se omite ==
+== S1_195: ya completa, se omite ==
+== S1_196: ya completa, se omite ==
+== S1_197: abierto circulo_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4895, "p95": 2.4365, "max": 2.6303}, "seguimiento_temporal_fk_mm": {"rms": 2.2206, "p95": 3.0001, "max": 3.1793}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.5227, "p95": 2.2833, "max": 2.4973}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 0.902, "brecha_contorno_rms_mm": 0.0332}
+== S1_198: abierto estrella_R50 150 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.2904, "p95": 2.0928, "max": 2.2042}, "seguimiento_temporal_fk_mm": {"rms": 1.9242, "p95": 2.6328, "max": 2.901}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.8726, "p95": 4.2739, "max": 5.7997}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.5578, "brecha_contorno_rms_mm": 0.5822}
+== S1_199: abierto hexagono_100 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.375, "p95": 2.3303, "max": 2.5185}, "seguimiento_temporal_fk_mm": {"rms": 1.9711, "p95": 2.8532, "max": 3.1306}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.7326, "p95": 3.2179, "max": 4.4475}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.7868, "brecha_contorno_rms_mm": 0.3576}
+== S1_200: cerrado cuadrado_100 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1729, "p95": 0.3223, "max": 0.4289}, "seguimiento_temporal_fk_mm": {"rms": 0.2929, "p95": 0.504, "max": 0.6292}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.2774, "p95": 3.3574, "max": 4.3614}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.0646, "brecha_contorno_rms_mm": 1.1045}
+== S1_201: abierto circulo_R50 350 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.3295, "p95": 2.2723, "max": 2.5291}, "seguimiento_temporal_fk_mm": {"rms": 2.0066, "p95": 3.0554, "max": 3.1961}, "deteccion_fraccion": 0.9977, "contorno_camara_mm": {"rms": 1.9136, "p95": 3.832, "max": 5.4009}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.165, "error_camara_vs_fk_alineado_mm_rms": 2.5464, "brecha_contorno_rms_mm": 0.5841}
+== S1_202: cerrado circulo_R50 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2058, "p95": 0.433, "max": 0.6277}, "seguimiento_temporal_fk_mm": {"rms": 0.2462, "p95": 0.4634, "max": 0.625}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.0821, "p95": 3.4154, "max": 4.5084}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.7721, "brecha_contorno_rms_mm": 0.8763}
+== S1_203: cerrado circulo_R50 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2049, "p95": 0.4448, "max": 0.6359}, "seguimiento_temporal_fk_mm": {"rms": 0.2459, "p95": 0.4709, "max": 0.643}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.3758, "p95": 3.8767, "max": 4.8889}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.789, "brecha_contorno_rms_mm": 1.1709}
+== S1_204: cerrado hexagono_100 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1029, "p95": 0.1897, "max": 0.2596}, "seguimiento_temporal_fk_mm": {"rms": 0.1593, "p95": 0.2605, "max": 0.3316}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.6608, "p95": 0.3956, "max": 3.8353}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.0183, "brecha_contorno_rms_mm": 0.5579}
+== S1_205: cerrado hexagono_100 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2126, "p95": 0.3757, "max": 0.5663}, "seguimiento_temporal_fk_mm": {"rms": 0.3417, "p95": 0.5813, "max": 0.6448}, "deteccion_fraccion": 0.9977, "contorno_camara_mm": {"rms": 1.3222, "p95": 3.4301, "max": 3.8087}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.4395, "brecha_contorno_rms_mm": 1.1096}
+== S1_206: cerrado cuadrado_100 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1015, "p95": 0.2051, "max": 0.2998}, "seguimiento_temporal_fk_mm": {"rms": 0.1485, "p95": 0.2595, "max": 0.3723}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.6135, "p95": 0.3946, "max": 3.3866}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 0.9474, "brecha_contorno_rms_mm": 0.512}
+== S1_207: cerrado cuadrado_100 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1942, "p95": 0.3423, "max": 0.4523}, "seguimiento_temporal_fk_mm": {"rms": 0.4101, "p95": 0.7554, "max": 0.8252}, "deteccion_fraccion": 0.9932, "contorno_camara_mm": {"rms": 1.563, "p95": 3.9868, "max": 4.5264}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.4607, "brecha_contorno_rms_mm": 1.3688}
+== S1_208: cerrado hexagono_100 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2782, "p95": 0.5029, "max": 0.5659}, "seguimiento_temporal_fk_mm": {"rms": 0.5008, "p95": 0.7579, "max": 0.9268}, "deteccion_fraccion": 0.9883, "contorno_camara_mm": {"rms": 2.0549, "p95": 4.046, "max": 4.2371}, "huecos_camara_en_movimiento": 4, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 3.232, "brecha_contorno_rms_mm": 1.7767}
+== S1_209: abierto circulo_R50 400 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.3677, "p95": 2.4281, "max": 2.6309}, "seguimiento_temporal_fk_mm": {"rms": 2.1199, "p95": 3.2087, "max": 3.6127}, "deteccion_fraccion": 0.9883, "contorno_camara_mm": {"rms": 3.654, "p95": 6.0219, "max": 6.6128}, "huecos_camara_en_movimiento": 4, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 3.509, "brecha_contorno_rms_mm": 2.2863}
+== S1_210: cerrado estrella_R50 350 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.162, "p95": 0.3083, "max": 0.3904}, "seguimiento_temporal_fk_mm": {"rms": 0.3728, "p95": 0.6332, "max": 0.7775}, "deteccion_fraccion": 0.9907, "contorno_camara_mm": {"rms": 2.1102, "p95": 4.0071, "max": 4.226}, "huecos_camara_en_movimiento": 4, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 3.1885, "brecha_contorno_rms_mm": 1.9482}
+== S1_211: abierto cuadrado_100 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.6382, "p95": 2.65, "max": 2.9917}, "seguimiento_temporal_fk_mm": {"rms": 2.356, "p95": 3.6326, "max": 3.858}, "deteccion_fraccion": 0.993, "contorno_camara_mm": {"rms": 3.0551, "p95": 5.7534, "max": 5.9166}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 3.5453, "brecha_contorno_rms_mm": 1.4169}
+== S1_212: cerrado circulo_R50 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2621, "p95": 0.5299, "max": 0.7281}, "seguimiento_temporal_fk_mm": {"rms": 0.3085, "p95": 0.5704, "max": 0.7503}, "deteccion_fraccion": 0.9977, "contorno_camara_mm": {"rms": 1.9528, "p95": 4.1381, "max": 5.2356}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.4607, "brecha_contorno_rms_mm": 1.6907}
+== S1_213: abierto circulo_R50 400 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.3699, "p95": 2.34, "max": 2.543}, "seguimiento_temporal_fk_mm": {"rms": 2.0807, "p95": 3.11, "max": 3.3197}, "deteccion_fraccion": 0.9976, "contorno_camara_mm": {"rms": 2.5345, "p95": 5.4123, "max": 6.1532}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 3.0777, "brecha_contorno_rms_mm": 1.1646}
+== S1_214: cerrado cuadrado_100 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1026, "p95": 0.189, "max": 0.2935}, "seguimiento_temporal_fk_mm": {"rms": 0.1778, "p95": 0.3156, "max": 0.4596}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2017, "p95": 0.3685, "max": 0.5912}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 0.8065, "brecha_contorno_rms_mm": 0.0991}
+== S1_215: cerrado cuadrado_100 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1383, "p95": 0.2715, "max": 0.3636}, "seguimiento_temporal_fk_mm": {"rms": 0.3401, "p95": 0.6045, "max": 0.7397}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.053, "p95": 2.9578, "max": 3.6127}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 1.7044, "brecha_contorno_rms_mm": 0.9147}
+== S1_216: cerrado circulo_R50 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.3066, "p95": 0.6126, "max": 0.9532}, "seguimiento_temporal_fk_mm": {"rms": 0.3338, "p95": 0.6371, "max": 0.9225}, "deteccion_fraccion": 0.9931, "contorno_camara_mm": {"rms": 1.8599, "p95": 5.039, "max": 5.442}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.309, "brecha_contorno_rms_mm": 1.5533}
+== S1_217: abierto hexagono_100 400 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4097, "p95": 2.4444, "max": 2.558}, "seguimiento_temporal_fk_mm": {"rms": 2.0157, "p95": 3.0666, "max": 3.2676}, "deteccion_fraccion": 0.9907, "contorno_camara_mm": {"rms": 2.3052, "p95": 5.01, "max": 5.906}, "huecos_camara_en_movimiento": 4, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 3.1087, "brecha_contorno_rms_mm": 0.8955}
+== S1_218: abierto cuadrado_100 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.583, "p95": 2.4374, "max": 2.9594}, "seguimiento_temporal_fk_mm": {"rms": 2.2523, "p95": 3.4947, "max": 3.7085}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 2.2856, "p95": 5.3516, "max": 5.3999}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.3648, "brecha_contorno_rms_mm": 0.7026}
+== S1_219: abierto cuadrado_100 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.6214, "p95": 2.5386, "max": 2.9621}, "seguimiento_temporal_fk_mm": {"rms": 2.3146, "p95": 3.5926, "max": 3.7504}, "deteccion_fraccion": 0.9978, "contorno_camara_mm": {"rms": 2.6023, "p95": 5.4891, "max": 6.6326}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.9874, "brecha_contorno_rms_mm": 0.9809}
+== S1_220: abierto cuadrado_100 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.6924, "p95": 2.602, "max": 3.2209}, "seguimiento_temporal_fk_mm": {"rms": 2.4356, "p95": 3.8307, "max": 3.9566}, "deteccion_fraccion": 0.9907, "contorno_camara_mm": {"rms": 2.5271, "p95": 5.2194, "max": 5.5389}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 3.5345, "brecha_contorno_rms_mm": 0.8347}
+== S1_221: abierto hexagono_100 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4094, "p95": 2.4078, "max": 2.6347}, "seguimiento_temporal_fk_mm": {"rms": 1.9981, "p95": 2.8348, "max": 3.1231}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.6624, "p95": 2.656, "max": 4.8167}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.025, "brecha_contorno_rms_mm": 0.253}
+== S1_222: abierto circulo_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.3964, "p95": 2.4111, "max": 2.6579}, "seguimiento_temporal_fk_mm": {"rms": 2.0848, "p95": 2.9552, "max": 3.2346}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.4376, "p95": 2.4568, "max": 2.5957}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 0.7243, "brecha_contorno_rms_mm": 0.0412}
+== S1_223: abierto estrella_R50 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.2617, "p95": 2.0605, "max": 2.2144}, "seguimiento_temporal_fk_mm": {"rms": 1.9145, "p95": 2.7579, "max": 2.9414}, "deteccion_fraccion": 0.9865, "contorno_camara_mm": {"rms": 2.7886, "p95": 5.4333, "max": 5.7266}, "huecos_camara_en_movimiento": 6, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.9826, "brecha_contorno_rms_mm": 1.5269}
+== S1_224: cerrado estrella_R50 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2006, "p95": 0.3917, "max": 0.605}, "seguimiento_temporal_fk_mm": {"rms": 0.4684, "p95": 0.7988, "max": 0.9118}, "deteccion_fraccion": 0.983, "contorno_camara_mm": {"rms": 1.7362, "p95": 3.9424, "max": 4.1104}, "huecos_camara_en_movimiento": 7, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.959, "brecha_contorno_rms_mm": 1.5356}
+== S1_225: cerrado hexagono_100 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1905, "p95": 0.3736, "max": 0.4448}, "seguimiento_temporal_fk_mm": {"rms": 0.3069, "p95": 0.5188, "max": 0.6205}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.4842, "p95": 3.873, "max": 4.4158}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.3462, "brecha_contorno_rms_mm": 1.2937}
+== S1_226: abierto circulo_R50 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4131, "p95": 2.5613, "max": 2.7175}, "seguimiento_temporal_fk_mm": {"rms": 2.1365, "p95": 3.3092, "max": 3.3901}, "deteccion_fraccion": 0.9882, "contorno_camara_mm": {"rms": 3.2814, "p95": 5.9851, "max": 7.2497}, "huecos_camara_en_movimiento": 5, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 3.5993, "brecha_contorno_rms_mm": 1.8683}
+== S1_227: cerrado cuadrado_100 400 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2522, "p95": 0.4828, "max": 0.587}, "seguimiento_temporal_fk_mm": {"rms": 0.3883, "p95": 0.6386, "max": 0.7246}, "deteccion_fraccion": 0.9954, "contorno_camara_mm": {"rms": 1.7575, "p95": 3.9904, "max": 4.1899}, "huecos_camara_en_movimiento": 2, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 3.4131, "brecha_contorno_rms_mm": 1.5053}
+== S1_228: cerrado cuadrado_100 350 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2292, "p95": 0.4637, "max": 0.5669}, "seguimiento_temporal_fk_mm": {"rms": 0.4023, "p95": 0.7064, "max": 0.8307}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.9518, "p95": 3.7306, "max": 4.2482}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 3.1854, "brecha_contorno_rms_mm": 1.7226}
+== S1_229: abierto cuadrado_100 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.644, "p95": 2.6788, "max": 3.0518}, "seguimiento_temporal_fk_mm": {"rms": 2.3539, "p95": 3.7298, "max": 3.984}, "deteccion_fraccion": 0.9976, "contorno_camara_mm": {"rms": 2.6367, "p95": 5.1961, "max": 5.2827}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 3.679, "brecha_contorno_rms_mm": 0.9927}
+== S1_230: cerrado hexagono_100 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1585, "p95": 0.2764, "max": 0.413}, "seguimiento_temporal_fk_mm": {"rms": 0.2529, "p95": 0.3968, "max": 0.6112}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.9936, "p95": 3.0553, "max": 4.0002}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.6477, "brecha_contorno_rms_mm": 0.8351}
+== S1_231: cerrado circulo_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1174, "p95": 0.2402, "max": 0.3562}, "seguimiento_temporal_fk_mm": {"rms": 0.1551, "p95": 0.2883, "max": 0.3784}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.2627, "p95": 0.4928, "max": 0.7163}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 0.6625, "brecha_contorno_rms_mm": 0.1453}
+== S1_232: abierto hexagono_100 150 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4862, "p95": 2.5483, "max": 2.7351}, "seguimiento_temporal_fk_mm": {"rms": 2.1094, "p95": 3.0138, "max": 3.2968}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.8166, "p95": 2.7335, "max": 5.0728}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.2343, "brecha_contorno_rms_mm": 0.3304}
+== S1_233: cerrado circulo_R50 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2019, "p95": 0.4086, "max": 0.5307}, "seguimiento_temporal_fk_mm": {"rms": 0.2344, "p95": 0.469, "max": 0.6206}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 0.9345, "p95": 2.9134, "max": 4.2797}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.5704, "brecha_contorno_rms_mm": 0.7326}
+== S1_234: cerrado circulo_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1168, "p95": 0.2297, "max": 0.3562}, "seguimiento_temporal_fk_mm": {"rms": 0.1535, "p95": 0.265, "max": 0.3858}, "deteccion_fraccion": 0.998, "contorno_camara_mm": {"rms": 0.3176, "p95": 0.5501, "max": 1.4323}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 0.7763, "brecha_contorno_rms_mm": 0.2008}
+== S1_235: abierto estrella_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.3427, "p95": 2.1744, "max": 2.3292}, "seguimiento_temporal_fk_mm": {"rms": 1.9772, "p95": 2.6833, "max": 2.949}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 2.214, "p95": 5.1434, "max": 5.9405}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.8681, "brecha_contorno_rms_mm": 0.8713}
+== S1_236: abierto estrella_R50 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.3772, "p95": 2.2262, "max": 2.3427}, "seguimiento_temporal_fk_mm": {"rms": 2.1011, "p95": 3.0214, "max": 3.3887}, "deteccion_fraccion": 0.9707, "contorno_camara_mm": {"rms": 2.7154, "p95": 5.443, "max": 5.603}, "huecos_camara_en_movimiento": 12, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 3.1132, "brecha_contorno_rms_mm": 1.3382}
+== S1_237: cerrado estrella_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.09, "p95": 0.1787, "max": 0.2979}, "seguimiento_temporal_fk_mm": {"rms": 0.1567, "p95": 0.2691, "max": 0.408}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.2188, "p95": 3.3656, "max": 4.0304}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 1.6376, "brecha_contorno_rms_mm": 1.1288}
+== S1_238: abierto hexagono_100 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4774, "p95": 2.5706, "max": 2.7452}, "seguimiento_temporal_fk_mm": {"rms": 2.176, "p95": 3.2575, "max": 3.7365}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 2.7614, "p95": 5.0709, "max": 5.272}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 3.6901, "brecha_contorno_rms_mm": 1.284}
+== S1_239: abierto circulo_R50 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4202, "p95": 2.4973, "max": 2.6782}, "seguimiento_temporal_fk_mm": {"rms": 2.1517, "p95": 3.2159, "max": 3.5096}, "deteccion_fraccion": 0.9977, "contorno_camara_mm": {"rms": 2.0137, "p95": 4.1214, "max": 5.1753}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.1653, "brecha_contorno_rms_mm": 0.5935}
+== S1_240: cerrado hexagono_100 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.163, "p95": 0.2967, "max": 0.4048}, "seguimiento_temporal_fk_mm": {"rms": 0.262, "p95": 0.3951, "max": 0.6663}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.4027, "p95": 3.7516, "max": 4.0593}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.8543, "brecha_contorno_rms_mm": 1.2397}
+== S1_241: cerrado hexagono_100 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1922, "p95": 0.3672, "max": 0.4448}, "seguimiento_temporal_fk_mm": {"rms": 0.3056, "p95": 0.4892, "max": 0.665}, "deteccion_fraccion": 0.9933, "contorno_camara_mm": {"rms": 1.4441, "p95": 3.6774, "max": 4.5878}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.2603, "brecha_contorno_rms_mm": 1.2519}
+== S1_242: cerrado estrella_R50 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.1192, "p95": 0.2345, "max": 0.3429}, "seguimiento_temporal_fk_mm": {"rms": 0.2828, "p95": 0.4557, "max": 0.578}, "deteccion_fraccion": 0.9936, "contorno_camara_mm": {"rms": 1.8448, "p95": 4.1166, "max": 4.421}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.634, "brecha_contorno_rms_mm": 1.7256}
+== S1_243: abierto circulo_R50 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4227, "p95": 2.4733, "max": 2.7223}, "seguimiento_temporal_fk_mm": {"rms": 2.1364, "p95": 3.1302, "max": 3.3539}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.7814, "p95": 2.8013, "max": 5.2795}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 1.5428, "brecha_contorno_rms_mm": 0.3587}
+== S1_244: abierto hexagono_100 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4659, "p95": 2.5761, "max": 2.7207}, "seguimiento_temporal_fk_mm": {"rms": 2.0757, "p95": 3.016, "max": 3.4388}, "deteccion_fraccion": 0.9953, "contorno_camara_mm": {"rms": 2.6248, "p95": 5.0021, "max": 5.0617}, "huecos_camara_en_movimiento": 2, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.7252, "brecha_contorno_rms_mm": 1.1589}
+== S1_245: cerrado estrella_R50 150 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.102, "p95": 0.1995, "max": 0.2583}, "seguimiento_temporal_fk_mm": {"rms": 0.2159, "p95": 0.3685, "max": 0.5531}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.4694, "p95": 3.5897, "max": 4.0438}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.0068, "brecha_contorno_rms_mm": 1.3674}
+== S1_246: abierto circulo_R50 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4175, "p95": 2.4924, "max": 2.7223}, "seguimiento_temporal_fk_mm": {"rms": 2.1538, "p95": 3.2011, "max": 3.3699}, "deteccion_fraccion": 0.9978, "contorno_camara_mm": {"rms": 2.0885, "p95": 4.3892, "max": 5.3823}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 1.8022, "brecha_contorno_rms_mm": 0.671}
+== S1_247: cerrado cuadrado_100 450 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.2787, "p95": 0.5207, "max": 0.5927}, "seguimiento_temporal_fk_mm": {"rms": 0.4694, "p95": 0.7486, "max": 0.9691}, "deteccion_fraccion": 0.9907, "contorno_camara_mm": {"rms": 1.6523, "p95": 3.6804, "max": 4.1635}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 3.0959, "brecha_contorno_rms_mm": 1.3736}
+== S1_248: abierto cuadrado_100 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.5988, "p95": 2.5925, "max": 3.1011}, "seguimiento_temporal_fk_mm": {"rms": 2.259, "p95": 3.5291, "max": 3.7461}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 2.5697, "p95": 5.3424, "max": 5.8066}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 2.4021, "brecha_contorno_rms_mm": 0.9709}
+== S1_249: abierto estrella_R50 100 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.2905, "p95": 2.0824, "max": 2.2348}, "seguimiento_temporal_fk_mm": {"rms": 1.8872, "p95": 2.4687, "max": 2.7746}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 1.9794, "p95": 5.0209, "max": 5.7898}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.175, "error_camara_vs_fk_alineado_mm_rms": 1.5691, "brecha_contorno_rms_mm": 0.6889}
+== S1_250: abierto hexagono_100 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4289, "p95": 2.5139, "max": 2.7183}, "seguimiento_temporal_fk_mm": {"rms": 2.0223, "p95": 2.9485, "max": 3.1653}, "deteccion_fraccion": 0.9957, "contorno_camara_mm": {"rms": 2.4191, "p95": 4.9455, "max": 5.5448}, "huecos_camara_en_movimiento": 2, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.1161, "brecha_contorno_rms_mm": 0.9902}
+== S1_251: abierto circulo_R50 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4083, "p95": 2.4105, "max": 2.7164}, "seguimiento_temporal_fk_mm": {"rms": 2.1059, "p95": 3.1642, "max": 3.4584}, "deteccion_fraccion": 0.9842, "contorno_camara_mm": {"rms": 3.1017, "p95": 6.3199, "max": 6.957}, "huecos_camara_en_movimiento": 4, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.7981, "brecha_contorno_rms_mm": 1.6934}
+== S1_252: cerrado estrella_R50 250 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.139, "p95": 0.2709, "max": 0.4329}, "seguimiento_temporal_fk_mm": {"rms": 0.2876, "p95": 0.4833, "max": 0.5724}, "deteccion_fraccion": 0.9818, "contorno_camara_mm": {"rms": 1.9681, "p95": 4.3526, "max": 4.6428}, "huecos_camara_en_movimiento": 8, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.846, "brecha_contorno_rms_mm": 1.8291}
+== S1_253: abierto estrella_R50 150 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.3507, "p95": 2.1522, "max": 2.3466}, "seguimiento_temporal_fk_mm": {"rms": 1.9993, "p95": 2.7582, "max": 3.0601}, "deteccion_fraccion": 0.9857, "contorno_camara_mm": {"rms": 2.3512, "p95": 5.1765, "max": 5.5917}, "huecos_camara_en_movimiento": 7, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.2353, "brecha_contorno_rms_mm": 1.0005}
+== S1_254: abierto hexagono_100 350 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.4896, "p95": 2.5877, "max": 2.7779}, "seguimiento_temporal_fk_mm": {"rms": 2.1361, "p95": 3.1946, "max": 3.6814}, "deteccion_fraccion": 0.9976, "contorno_camara_mm": {"rms": 2.705, "p95": 5.2129, "max": 5.3398}, "huecos_camara_en_movimiento": 1, "latencia_camara_s": 0.18, "error_camara_vs_fk_alineado_mm_rms": 2.7699, "brecha_contorno_rms_mm": 1.2154}
+== S1_255: cerrado circulo_R50 300 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 0.3217, "p95": 0.6216, "max": 0.922}, "seguimiento_temporal_fk_mm": {"rms": 0.3512, "p95": 0.6463, "max": 0.9106}, "deteccion_fraccion": 0.9792, "contorno_camara_mm": {"rms": 1.9697, "p95": 4.689, "max": 5.0272}, "huecos_camara_en_movimiento": 3, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.7851, "brecha_contorno_rms_mm": 1.648}
+== S1_256: abierto cuadrado_100 200 mm/s ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"contorno_fk_mm": {"rms": 1.6472, "p95": 2.6587, "max": 3.1012}, "seguimiento_temporal_fk_mm": {"rms": 2.3166, "p95": 3.5542, "max": 3.8295}, "deteccion_fraccion": 1.0, "contorno_camara_mm": {"rms": 2.3516, "p95": 5.2071, "max": 5.7174}, "huecos_camara_en_movimiento": 0, "latencia_camara_s": 0.17, "error_camara_vs_fk_alineado_mm_rms": 2.0888, "brecha_contorno_rms_mm": 0.7044}
