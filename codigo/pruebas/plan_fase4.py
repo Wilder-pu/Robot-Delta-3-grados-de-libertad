@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Genera y congela los planes de la Fase 4 (pruebas 02 y 04) en protocolo/. Orden aleatorio con semilla fija."""
+import csv, hashlib, random
+from pathlib import Path
+R = Path(__file__).resolve().parents[2] / "protocolo"
+def escribir(nombre, filas, campos):
+    p = R / nombre
+    with p.open("w", newline="") as f:
+        w = csv.DictWriter(f, campos); w.writeheader(); w.writerows(filas)
+    (R / (nombre + ".sha256")).write_text(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + nombre + "\n")
+    print(nombre, len(filas), "corridas")
+rnd = random.Random(20261220)
+# 02: círculo R50, 20 vueltas seguidas; 2 velocidades × 2 modos × 3 réplicas = 12
+f02 = [dict(modo=m, v_mm_s=v, replica=r, vueltas=20, z_mm=-350) for m in ("abierto", "cerrado") for v in (300, 450) for r in (1, 2, 3)]
+rnd.shuffle(f02)
+escribir("plan_fase4_02_vueltas.csv", [dict(id=f"P02_{i+1:03d}", orden=i + 1, **f) for i, f in enumerate(f02)], ["id", "orden", "modo", "v_mm_s", "replica", "vueltas", "z_mm"])
+# 04: ISO 9283, 5 puntos, 30 ciclos = 6 bloques de 5 ciclos (la pasada no puede pasar de 120 s) × 2 velocidades × 2 modos = 24
+f04 = [dict(modo=m, v_mm_s=v, bloque=b, ciclos=5, espera_s=1.0, z_mm=-350) for m in ("abierto", "cerrado") for v in (100, 300) for b in range(1, 7)]
+rnd.shuffle(f04)
+escribir("plan_fase4_04_iso9283.csv", [dict(id=f"P04_{i+1:03d}", orden=i + 1, **f) for i, f in enumerate(f04)], ["id", "orden", "modo", "v_mm_s", "bloque", "ciclos", "espera_s", "z_mm"])
