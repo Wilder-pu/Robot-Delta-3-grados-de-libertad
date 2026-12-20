@@ -1,0 +1,8 @@
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -2, -2]).
+Verificación XY: {'sesgo_mm': [-1.831, -1.114], 'residuo_rms_tras_corregir_mm': 0.334, 'diferencias_mm': [[-2.063, -1.539], [-1.852, -1.102], [-1.596, -1.235], [-1.944, -1.048], [-1.701, -0.647]]}
+== P04_001: abierto 04 v=300 (43 s) ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+   {"llegadas": 25, "deteccion_fraccion": 0.927}

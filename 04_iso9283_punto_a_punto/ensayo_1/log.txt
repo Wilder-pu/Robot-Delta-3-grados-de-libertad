@@ -1,0 +1,9 @@
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+Homing correcto: Cero de los encoders fijado en los finales de carrera (cuentas justo antes: [-2, -1, -2]).
+Verificación XY: {'sesgo_mm': [-1.549, -0.727], 'residuo_rms_tras_corregir_mm': 0.377, 'diferencias_mm': [[-1.666, -1.164], [-1.767, -0.87], [-1.421, -0.926], [-1.411, -0.5], [-1.479, -0.173]]}
+== P04_001: abierto 04 v=300 (43 s) ==
+  microstepping: 25000 pasos/rev (125 micropasos) x reducción 1 -> 69.44 pasos/grado (resolución 0.0144 grados); techo del firmware 8000 pasos/s, límite de la Pi con margen 92.16 grados/s por articulación
+  AVISO: con 25000 pasos/rev el límite del Arduino (92 grados/s) es MENOR que --vmax 1000000000: el robot irá más despacio de lo pedido. Para ir más rápido baja el microstepping del DM556 (y --pasos-rev), o sube MAX_SPS/TICK_HZ en el firmware.
+  INCOMPLETA: Encoders fuera del margen de la pasada.
+Se detiene la sesión tras una corrida incompleta.

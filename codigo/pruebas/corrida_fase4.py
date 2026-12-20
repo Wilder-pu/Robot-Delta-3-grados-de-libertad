@@ -3,7 +3,8 @@
 con las trayectorias de trayectorias_fase4.py. No toca corrida.py (congelado).
 Salida por corrida (SALIDA/<id>/): lo de corrida.py + vueltas.csv (02) o llegadas.csv (04) + analisis_fase4.json.
 Uso: python3 corrida_fase4.py --prueba 02|04 --plan ../../protocolo/plan_fase4_0X_*.csv --salida DIR [--ids ..] [--puerto sim] [--sin-camara] [--verificar-xy] [--nota ".."]
-El umbral de seguridad es el de la Fase 3 (40 cuentas): si una corrida lo supera la sesión se detiene.
+Umbral de seguridad: 40 cuentas (Fase 3); SOLO en la prueba 04 en lazo abierto es 80 (decisión del usuario 20/12/2026: la discrepancia pasos–encoder del M2
+depende de la postura y pasa de 40 en la esquina (−60,−60); se declara en el artículo). La ventana del firmware (W 120) sigue activa. Si se supera, la sesión se detiene.
 """
 import argparse, csv, json, sys, time
 from datetime import datetime, timezone
@@ -13,6 +14,7 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI)]
 import corrida as C                                      # detectar_video, MODOS, GAN, H7, SesionRobot (sin ejecutar main)
+import comparador as CM   # umbral de seguimiento (módulo congelado; se fija aquí por corrida, no se edita)
 from trayectorias_fase4 import TrayectoriaVueltas, TrayectoriaPuntoAPunto
 from robot import SesionRobot
 from datetime import datetime  # noqa: F811
@@ -111,11 +113,13 @@ def main():
                     if info is not None: break
                 if info is None: raise RuntimeError(f"El homing previo a {ident} falló dos veces: {err}")
                 homing_c = dict(cuentas_antes_del_cero=antes, intentos=intento)
+            umbral = 80 if (a.prueba == "04" and modo == "abierto") else 40
+            CM.UMBRAL_SEGUIMIENTO = umbral; meta_umbral = umbral
             avi = salida / f"{ident}.avi"; tim = salida / f"{ident}_tiempos.csv"
             if cam is not None: cam.grabar(avi)
             carpeta, res = ses.ejecutar(tr, C.MODOS[modo], f"{ident} {modo} fase4_{a.prueba} {v:g}", ident, salida)
             if cam is not None: cam.detener_grabacion(tim)
-            meta = dict(f, prueba=a.prueba, creado_utc=datetime.now(timezone.utc).isoformat(), estado=res.get("estado"), error=res.get("error"), firmware=res.get("firmware"),
+            meta = dict(f, prueba=a.prueba, umbral_seguimiento_cuentas=umbral, creado_utc=datetime.now(timezone.utc).isoformat(), estado=res.get("estado"), error=res.get("error"), firmware=res.get("firmware"),
                         ganancias_pedidas=gan if modo == "cerrado" else None, ganancias_leidas=res.get("ganancias"), homing=res.get("homing"), homing_previo_corrida=homing_c,
                         excluida=False, motivo_exclusion="", observaciones="")
             an = {}
@@ -128,13 +132,13 @@ def main():
                 seg = np.genfromtxt(carpeta / "seguimiento.csv", delimiter=",", names=True)
                 an["e_max_abs_cuentas"] = [float(np.nanmax(np.abs(seg[k]))) for k in ("e1", "e2", "e3")]
                 print("  ", json.dumps({k: (round(x, 3) if isinstance(x, float) else x) for k, x in an.items() if not isinstance(x, list)}), flush=True)
-                if max(an["e_max_abs_cuentas"]) > 40: meta["observaciones"] = "superó 40 cuentas"
+                if max(an["e_max_abs_cuentas"]) > umbral: meta["observaciones"] = f"superó {umbral} cuentas"
             else:
                 print("  INCOMPLETA:", res.get("error"), flush=True)
             (carpeta / "corrida.json").write_text(json.dumps(meta, indent=1, default=str)); (carpeta / "analisis_fase4.json").write_text(json.dumps(an, indent=1))
             registro.append(dict(id=ident, estado=meta["estado"], analisis=an))
             if res.get("estado") != "completo": print("Se detiene la sesión tras una corrida incompleta.", flush=True); break
-            if an and max(an.get("e_max_abs_cuentas", [0])) > 40: print("Umbral de 40 cuentas superado: se detiene la sesión (resultado, no error).", flush=True); break
+            if an and max(an.get("e_max_abs_cuentas", [0])) > umbral: print(f"Umbral de {umbral} cuentas superado: se detiene la sesión (resultado, no error).", flush=True); break
             time.sleep(3)
     finally:
         (salida / "sesion.json").write_text(json.dumps(dict(plan=a.plan, prueba=a.prueba, ganancias=gan, nota=a.nota, corridas=registro, terminado_utc=datetime.now(timezone.utc).isoformat()), indent=1, default=str))
