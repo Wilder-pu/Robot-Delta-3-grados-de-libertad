@@ -23,7 +23,7 @@ Este repositorio reúne las pruebas, los datos y los resultados de un estudio qu
 | `00_base_comun/` | Calibración de cámara, espacio de trabajo, ruido, PPR del encoder, homing, identificación, controlador, ficha de la plataforma | Hecha salvo sincronía por LED y ficha parcial |
 | `01_figuras_abierto_vs_cerrado/` | Círculo, cuadrado, hexágono y estrella a 100–450 mm/s, 2 modos, 4 réplicas, 2 sesiones (512 corridas) | Completa |
 | `02_pasos_perdidos_y_deriva/` | 20 vueltas seguidas, 2 modos × 2 velocidades × 3 réplicas (12 corridas) | Completa |
-| `03_estres_velocidad/` | Velocidad y aceleración hasta perder pasos | Pendiente |
+| `03_estres_velocidad/` | Círculo R 50 mm a 500–950 mm/s con un firmware de mayor límite de pasos/s; 60 corridas planeadas (54 completas, 6 a 950 mm/s rechazadas antes de moverse) | Completa |
 | `04_iso9283_punto_a_punto/` | 5 puntos × 30 llegadas, exactitud (AP) y repetibilidad (RP), 24 corridas | Completa |
 | `05_perturbacion/` | Perturbación y recuperación | No se realiza: el estudio se limita a la precisión del movimiento |
 
@@ -46,6 +46,8 @@ Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/sa
 |---|---|---|---|
 | Abierto | 300–450 mm/s | −0,25 a −0,43 | 2,0–2,2 mm |
 | Cerrado | 300–450 mm/s | ≈ 0 | 1,1–1,2 mm |
+
+**Estrés de velocidad (prueba 03).** Círculo de R 50 mm a 500–900 mm/s (hasta 13 800 pasos/s por motor), 3 réplicas por modo. No se perdieron pasos en ninguna corrida: el error máximo fue de 33 cuentas en abierto (el desfase sistemático del motor 2, que no crece con la velocidad) y 12 en cerrado, lejos del umbral de 200. El límite de pérdida de pasos no se alcanzó; el tope lo fija el firmware y la configuración del driver, no el motor. A 950 mm/s la referencia excede el margen del controlador y no se ejecutó.
 
 **Exactitud y repetibilidad punto a punto (prueba 04, ISO 9283).**
 

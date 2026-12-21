@@ -63,3 +63,7 @@ Leer este informe y `INFORME_SESION_2026-12-20b.md`. Los motores están apagados
 - Réplica 1 (P03_001–020, `03_estres_velocidad/sesion_1/`): completas hasta **900 mm/s** (13 800 pasos/s). Sin pérdida de pasos en abierto: error máx. M2 23–27 cuentas (el desfase sistemático conocido, sin crecer con la velocidad), M1 10–15, M3 6–10; cerrado 5–12 cuentas. Deriva del M2 −0,5 a −1,2 cuentas/vuelta en abierto. Cámara 86–99,6 % de detección.
 - 950 mm/s (14 500 pasos/s) se rechazó antes de moverse (referencia > 0,93·vmax); la ley de tiempo pide 4652 cuentas/s y el firmware admite 4704. **El límite de pérdida de pasos no se alcanzó**: el tope lo pone el firmware/driver (25 000 pulsos/vuelta), no el motor.
 - Pendiente: réplicas 2 y 3 (P03_021–060) tras enfriar; decidir si se estresa por aceleración (cambios más bruscos) en lugar de velocidad.
+
+## Prueba 03 completa (21/12/2026)
+Réplicas 2 y 3 (P03_021–060) hechas en ≈ 35 min. En total 54 corridas completas (27 por modo, 500–900 mm/s) y 6 a 950 mm/s rechazadas antes de moverse (margen del controlador). Error máximo: abierto 33 cuentas (M2), cerrado 12; sin pérdida de pasos. Motores apagados (`E 0`).
+**Pendiente inmediato: recargar el firmware original** (MAX_SPS 8000; el de la 03 sigue en la placa). Análisis estadístico de la 03 sin hacer.

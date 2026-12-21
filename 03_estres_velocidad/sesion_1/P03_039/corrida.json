@@ -1,0 +1,29 @@
+{
+ "id": "P03_039",
+ "orden": "39",
+ "modo": "abierto",
+ "v_mm_s": "950",
+ "replica": "2",
+ "vueltas": "5",
+ "z_mm": "-350",
+ "prueba": "03",
+ "umbral_seguimiento_cuentas": 200,
+ "creado_utc": "2026-12-21T06:15:17.780755+00:00",
+ "estado": "incompleto",
+ "error": "Referencia fuera del margen articular en [-42.18, 26.85, -350.0] mm.",
+ "firmware": null,
+ "ganancias_pedidas": null,
+ "ganancias_leidas": null,
+ "homing": null,
+ "homing_previo_corrida": {
+  "cuentas_antes_del_cero": [
+   -3,
+   -3,
+   -2
+  ],
+  "intentos": 1
+ },
+ "excluida": false,
+ "motivo_exclusion": "",
+ "observaciones": ""
+}
