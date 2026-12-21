@@ -50,4 +50,15 @@ md(tabla(pd.concat([v3.round(2).add_prefix("a_"), (v3 / (2 * np.pi * 17) ** 2 * 
 d4 = pd.DataFrame(R4); g = d4.groupby("v")[["malos", "n"]].sum(); g["sin_deteccion_%"] = (100 * g.malos / g.n).round(1)
 md("## 4. Cuadros sin detección durante el movimiento (Fase 3)\n"); md(tabla(g)); md()
 g = d4.groupby("figura")[["malos", "n"]].sum(); g["sin_deteccion_%"] = (100 * g.malos / g.n).round(1); md(tabla(g))
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+COL = {"abierto": "#c0392b", "cerrado": "#1f6fb4"}
+a = pd.DataFrame(R1).groupby(["modo", "v"])[["resid_rms_mm", "a_lo_largo_mm", "transversal_mm"]].mean().reset_index()
+b = pd.DataFrame(R2).groupby(["modo", "v"]).mean().reset_index()
+fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
+for m in ("abierto", "cerrado"):
+    x = a[a.modo == m]; ax[0].plot(x.v, x.resid_rms_mm, "o-", color=COL[m], label=f"{m}: total"); ax[0].plot(x.v, x.a_lo_largo_mm, "s--", color=COL[m], alpha=.55, label=f"{m}: a lo largo de la trayectoria")
+    y = b[b.modo == m]; ax[1].plot(y.v, y.redondez_camara_mm, "o-", color=COL[m], label=f"{m}: cámara"); ax[1].plot(y.v, y.redondez_encoders_mm, "s--", color=COL[m], alpha=.55, label=f"{m}: encoders")
+ax[0].set_title("Residuo cámara − encoders (cinemática directa)"); ax[0].set_ylabel("mm RMS"); ax[1].set_title("Redondez del círculo R50"); ax[1].set_ylabel("residuo radial, mm RMS")
+for k in (0, 1): ax[k].set_xlabel("velocidad (mm/s)"); ax[k].grid(alpha=.3); ax[k].legend(fontsize=7)
+fig.tight_layout(); (S / "figuras").mkdir(exist_ok=True); fig.savefig(S / "figuras/fig_diagnostico_brecha.png", dpi=150); plt.close(fig)
 (S / "RESULTADOS_BRECHA.md").write_text("\n".join(MD)); print("\n".join(MD))

@@ -1,0 +1,22 @@
+{
+ "vueltas": 3,
+ "e1_cuentas_vuelta0": 0.0,
+ "e1_cuentas_vuelta3": 0.0,
+ "deriva_e1_cuentas_por_vuelta": 0.0,
+ "e2_cuentas_vuelta0": 0.0,
+ "e2_cuentas_vuelta3": -1.0,
+ "deriva_e2_cuentas_por_vuelta": -0.3,
+ "e3_cuentas_vuelta0": 0.0,
+ "e3_cuentas_vuelta3": 0.0,
+ "deriva_e3_cuentas_por_vuelta": 0.0,
+ "deriva_fk_x_mm_por_vuelta": 0.0030999999999901475,
+ "desplazamiento_total_fk_x_mm": 0.0,
+ "deriva_fk_y_mm_por_vuelta": -8.1286926743026e-18,
+ "desplazamiento_total_fk_y_mm": 0.0,
+ "deteccion_fraccion": 0.5362,
+ "e_max_abs_cuentas": [
+  5.0,
+  6.0,
+  5.0
+ ]
+}

@@ -65,7 +65,7 @@ def analizar_puntos(carpeta, tr, cam, epoch):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prueba", required=True, choices=["02", "03", "04"]); ap.add_argument("--plan", required=True); ap.add_argument("--salida", required=True)
+    ap.add_argument("--prueba", required=True, choices=["02", "03", "04", "06"]); ap.add_argument("--plan", required=True); ap.add_argument("--salida", required=True)
     ap.add_argument("--ids", default=""); ap.add_argument("--puerto", default="/dev/delta_stm32"); ap.add_argument("--sin-camara", action="store_true")
     ap.add_argument("--verificar-xy", action="store_true"); ap.add_argument("--nota", default="")
     a = ap.parse_args()
@@ -113,10 +113,12 @@ def main():
                 print(f"== {ident}: ya completa, se omite ==", flush=True); continue
             if a.prueba == "03" and (modo, f["replica"]) in saturados:
                 print(f"== {ident}: se omite ({modo}, réplica {f['replica']} ya superó el umbral a menor velocidad) ==", flush=True); continue
-            if a.prueba == "02": tr = TrayectoriaVueltas(v, 100.0, int(f["vueltas"]))
+            if a.prueba in ("02", "06"): tr = TrayectoriaVueltas(v, 100.0, int(f["vueltas"]))
             elif a.prueba == "03": tr = TrayectoriaEstres(v, 100.0, int(f["vueltas"]))
             else: tr = TrayectoriaPuntoAPunto(v, int(f["ciclos"]), float(f["espera_s"]))
             print(f"== {ident}: {modo} {a.prueba} v={v:g} ({tr.duracion:.0f} s) ==", flush=True)
+            if a.prueba == "06" and cam is not None:   # prueba 06: exposición fija por corrida (unidades de 100 µs)
+                cam.exposicion(False, int(f["exp_100us"])); time.sleep(1.0)
             homing_c = None
             if registro:
                 ses.comp.enlace = ses.enlace
@@ -158,7 +160,9 @@ def main():
             time.sleep(3)
     finally:
         (salida / "sesion.json").write_text(json.dumps(dict(plan=a.plan, prueba=a.prueba, ganancias=gan, nota=a.nota, corridas=registro, terminado_utc=datetime.now(timezone.utc).isoformat()), indent=1, default=str))
-        if cam is not None: cam.cerrar()
+        if cam is not None:
+            if a.prueba == "06": cam.exposicion(True)
+            cam.cerrar()
         try: ses.cerrar()
         except Exception: pass
 
