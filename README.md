@@ -20,15 +20,17 @@ Este repositorio reúne las pruebas, los datos y los resultados de un estudio qu
 ## Pruebas
 | Carpeta | Prueba | Estado |
 |---|---|---|
-| `00_base_comun/` | Calibración de cámara, espacio de trabajo, ruido, PPR del encoder, homing, identificación, controlador, ficha de la plataforma | Hecha salvo sincronía por LED y ficha parcial |
+| `00_base_comun/` | Calibración de cámara, espacio de trabajo, ruido, PPR del encoder, homing, identificación, controlador, ficha de la plataforma | Completa (retardo cámara–encoders estimado por correlación, sin LED) |
 | `01_figuras_abierto_vs_cerrado/` | Círculo, cuadrado, hexágono y estrella a 100–450 mm/s, 2 modos, 4 réplicas, 2 sesiones (512 corridas) | Completa |
 | `02_pasos_perdidos_y_deriva/` | 20 vueltas seguidas, 2 modos × 2 velocidades × 3 réplicas (12 corridas) | Completa |
 | `03_estres_velocidad/` | Círculo R 50 mm a 500–950 mm/s con un firmware de mayor límite de pasos/s; 60 corridas planeadas (54 completas, 6 a 950 mm/s rechazadas antes de moverse) | Completa |
 | `04_iso9283_punto_a_punto/` | 5 puntos × 30 llegadas, exactitud (AP) y repetibilidad (RP), 24 corridas | Completa |
 | `05_perturbacion/` | Perturbación y recuperación | No se realiza: el estudio se limita a la precisión del movimiento |
+| `06_brecha_exposicion/` | Diagnóstico de la brecha cámara–encoders: círculo R 50 mm en cerrado con exposición fija de 6 y 2 ms, 18 corridas | Completa (2 ms demasiado oscuro para interpretarse) |
+| `07_exposicion_auto_vs_fija/` | Misma comparación en una sola sesión: exposición automática frente a 6 ms fijos, 24 corridas | Completa |
 
 ## Resultados
-Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/salida/RESULTADOS.md) y figuras en `analisis/salida/figuras/`. Estadística completa de las pruebas 02, 03 y 04 en [`analisis/salida/RESULTADOS_FASE4.md`](analisis/salida/RESULTADOS_FASE4.md) y borrador de métodos y resultados en [`docs/BORRADOR_articulo1.md`](docs/BORRADOR_articulo1.md). Son resultados preliminares.
+Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/salida/RESULTADOS.md) y figuras en `analisis/salida/figuras/`. Estadística completa de las pruebas 02, 03 y 04 en [`analisis/salida/RESULTADOS_FASE4.md`](analisis/salida/RESULTADOS_FASE4.md) el diagnóstico de la brecha en [`analisis/salida/RESULTADOS_BRECHA.md`](analisis/salida/RESULTADOS_BRECHA.md), [`RESULTADOS_06_exposicion.md`](analisis/salida/RESULTADOS_06_exposicion.md) y [`RESULTADOS_07_exposicion.md`](analisis/salida/RESULTADOS_07_exposicion.md), y el borrador del artículo en [`docs/BORRADOR_articulo1.md`](docs/BORRADOR_articulo1.md). Las figuras numeradas del artículo están en `analisis/salida/figuras_articulo/` con sus pies de figura.
 
 **Figuras de contorno (512 corridas; error RMS del contorno).** El lazo cerrado reduce el error en todas las velocidades; la diferencia es significativa (Wilcoxon pareado, p < 1e-37).
 
@@ -38,7 +40,7 @@ Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/sa
 | Por cámara (error real) | 2,11 mm | 1,38 mm | 34 % |
 
 - En lazo abierto el error es sistemático (el motor 2 acumula ≈ 22 cuentas) y no depende de la velocidad.
-- En lazo cerrado los encoders ven 0,1–0,3 mm, pero la cámara ve un error que crece de 0,57 mm a 100 mm/s hasta 1,9 mm a 450 mm/s. Esa **brecha cámara–encoders** aún no tiene explicación y es el hallazgo principal a investigar.
+- En lazo cerrado los encoders ven 0,1–0,3 mm, pero la cámara ve un error que crece de 0,57 mm a 100 mm/s hasta 1,9 mm a 450 mm/s. Esa **brecha cámara–encoders** aparece igual en lazo abierto y en cerrado, y se debe sobre todo a la exposición automática de la cámara: con exposición fija de 6 ms, en la misma sesión, la redondez del círculo visto por la cámara baja de 0,95 mm a 0,30 mm (los encoders ven 0,09–0,13 mm). Las cifras de cámara en cerrado de esta serie son, por tanto, una cota superior del error real.
 
 **Pasos perdidos en 20 vueltas (prueba 02).**
 
@@ -56,16 +58,19 @@ Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/sa
 | Abierto | 1,8–3,3 mm, casi independiente de la velocidad | 0,25–0,43 mm (encoders), 0,05–0,17 mm (cámara) |
 | Cerrado | 0,01–0,03 mm (encoders), 0,07–0,52 mm (cámara) | 0,18–0,59 mm (cámara, del orden de su ruido en movimiento) |
 
-**Figuras principales.** Trayectorias superpuestas (`fig1_trayectorias_superpuestas.png`), error en el tiempo (`fig2_error_vs_tiempo.png`), presupuesto de error (`fig8_presupuesto_error.png`), llegadas ISO 9283 (`fig6_iso9283_nubes.png`), pasos perdidos en 20 vueltas (`fig_02_pasos_perdidos_vs_vueltas.png`) y estrés de velocidad (`fig_03_estres_velocidad.png`), todas en `analisis/salida/figuras/`.
+**Figuras principales** (`analisis/salida/figuras_articulo/`): trayectorias superpuestas, error en el tiempo, error contra la velocidad, presupuesto de error, diagnóstico de la brecha, 20 vueltas, estrés de velocidad, llegadas ISO 9283 y exposición fija (Figs. 1–11).
 
-![Trayectorias](analisis/salida/figuras/fig1_trayectorias_superpuestas.png)
-![Presupuesto de error](analisis/salida/figuras/fig8_presupuesto_error.png)
-![ISO 9283](analisis/salida/figuras/fig6_iso9283_nubes.png)
+![Trayectorias](analisis/salida/figuras_articulo/Fig1_trayectorias.png)
+![Diagnóstico de la brecha](analisis/salida/figuras_articulo/Fig5_diagnostico_brecha.png)
+![Exposición automática frente a fija](analisis/salida/figuras_articulo/Fig11_exposicion_misma_sesion.png)
+![ISO 9283](analisis/salida/figuras_articulo/Fig8_iso9283_nubes.png)
 
 **Base común.** Identificación de los motores: sin pérdida de pasos hasta 7000 pasos/s, zona muerta ≈ 2 cuentas. El motor 2 tiene una ganancia 0,7–1,1 % mayor que los otros dos. El homing es repetible a ±1 cuenta (10 de 10 correctos).
 
 ## Limitaciones conocidas
 - La relación cámara–robot se desplaza ≈ 1–2,7 mm entre sesiones, sin causa identificada; se corrige por traslación medida al inicio de cada prueba y se declara.
+- Las 512 corridas de figuras y las pruebas 02–04 se grabaron con exposición automática de la cámara; las pruebas 06 y 07 (exposición fija) cubren solo el círculo en cerrado, con 3 réplicas por celda.
+- Un solo robot y dos sesiones; no se estudian cargas ni la aceleración como factor.
 - El ángulo de HOME del código (34,77°) difiere ≈ 0,8° del medido en el motor 1 (33,975°).
 - Los vídeos (`.avi`, ≈ 2 GB) no se versionan y quedan solo en la Raspberry.
 
@@ -73,7 +78,7 @@ Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/sa
 | Carpeta | Contenido |
 |---|---|
 | `00_base_comun/` | Mediciones comunes y controlador congelado |
-| `01_` … `05_` | Pruebas del artículo (una carpeta por corrida) |
+| `01_` … `07_` | Pruebas del artículo (una carpeta por corrida) |
 | `analisis/` | Scripts de análisis y salidas (tablas, figuras) |
 | `protocolo/` | Planes de corridas congelados con su huella SHA-256 |
 | `codigo/` | Firmware, cinemática, enlace con la STM32 y scripts de prueba |
