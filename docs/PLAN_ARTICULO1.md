@@ -11,7 +11,7 @@ que cambia con la postura). El lazo cerrado debe eliminarla. Es el hallazgo que 
 | # | Qué | Salida | Estado |
 |---|---|---|---|
 | 0.1 | Recalibrar XY con el detector nuevo del cuadrado de 10 mm (el anterior sesgaba hasta ~0,5 mm) | `00_base_comun/calibracion_camara/xy/modelo_xy.json` (de `xy_02`) | **hecho 16/12**: RMS 0,2–0,45 mm (antes 0,8–1,0) | **Rehecho 17/12 (`xy_03`)**: RMS 0,19–0,37 mm; validación independiente RMS 0,73 mm; comprobar al inicio de cada sesión (ver `docs/calibracion_camara.md` §5b).
-| 0.2 | Sincronía cámara–STM32 (LED) y fps real: retardo medido hoy ≈0,18 s, falta su incertidumbre | `calibracion_camara/sincronia/` | **cerrado 21/12**: sin LED; retardo ≈ 0,173 s estimado por correlación con 36 corridas (`calibracion_camara/sincronia/RESULTADO_sin_led.md`) |
+| 0.2 | Retardo cámara–STM32 y fps real | `calibracion_camara/sincronia/` | **cerrado 21/12**: retardo ≈ 0,173 s estimado por correlación con 36 corridas (`calibracion_camara/sincronia/RESULTADO_retardo.md`) |
 | 0.3 | Confirmar PPR del encoder (¿2000 ppr = 8000 cuentas?). El brazo no da una vuelta: se compara el encoder con los pasos (50–85°, los 3 motores) y con un celular fijo al brazo (M1) | `encoder_ppr/ppr_02_motor/` | **hecho 17/12**: M1 0,3204 y M3 0,3203 cuentas/paso (nominal 0,32); **M2 0,3237 (+1 %)**. Consistente, no es medida absoluta (el celular da +1,4 % ± ~1 % sistemático) |
 | 0.4 | Repetibilidad del homing: 10 homings con cámara y encoders | `repetibilidad_homing/homing_01/` | **hecho 17/12**: 10/10 correctos, cero a ±1 cuenta, efector 0,12 mm RMS. No explica el error del M2; desfase fijo cámara–FK de ≈1,2 mm (¿efector remontado?) |
 | 0.5 | Ficha de la plataforma: geometría, masas, motor/driver, versión de firmware y hash | `ficha_plataforma/` | **hecha 21/12**: motor (4,2 A, 0,9 Ω, 3,8 mH, 2,8 N·m, 1,8°), driver, masas, geometría, firmware |
@@ -49,7 +49,6 @@ pasos mandados, encoders, error de seguimiento de la STM32, cámara (t, x, y) y 
 | `02_pasos_perdidos_y_deriva/` (**hecha**, 12 corridas) | 20 vueltas seguidas, abierto y cerrado | pasos mandados − cuentas, por vuelta y acumulado; deriva |
 | `03_estres_velocidad/` (**hecha**, 54 corridas; no se perdieron pasos hasta 900 mm/s) | velocidad hasta perder pasos (abierto) y hasta saturar (cerrado) | umbral de pérdida; la cámara solo valida lo que alcanza a seguir |
 | `04_iso9283_punto_a_punto/` (**hecha**, 24 corridas) | 5 puntos × 30 llegadas | exactitud AP y repetibilidad RP, abierto vs cerrado |
-| `05_perturbacion/` (**omitida**: el estudio se limita a la precisión del movimiento; sin figura 7) | empujón o frenado breve | desplazamiento final y tiempo de recuperación |
 
 ## Fase 5 — Análisis y figuras (`analisis/`)
 Métricas por corrida: error de contorno y de posición contra la referencia (RMS, p95, máximo) con la cámara y con los encoders; **brecha = error real − error visto por el encoder**.
@@ -60,8 +59,7 @@ Figuras previstas:
 4. Cajas por modo y sesión; réplicas.
 5. Pasos perdidos acumulados contra vueltas.
 6. ISO 9283: nubes de llegadas por punto con AP y RP.
-7. Respuesta a la perturbación.
-8. Presupuesto de error: calibración estática + seguimiento dinámico + flexión/holgura + ruido de la cámara.
+7. Presupuesto de error: calibración estática + seguimiento dinámico + flexión/holgura + ruido de la cámara.
 Estadística: ANOVA con modo, figura, velocidad e interacciones (sesión como bloque), pruebas pareadas (Wilcoxon), supuestos (Shapiro–Wilk, Brown–Forsythe).
 Límite honesto: la cámara tiene 0,016 mm RMS de ruido en reposo, pero en movimiento (y tras la traslación entre sesiones) su incertidumbre efectiva es de décimas de milímetro; las diferencias sub-milimétricas del lazo cerrado se reportan con encoders y se declara la brecha cámara–encoders.
 
