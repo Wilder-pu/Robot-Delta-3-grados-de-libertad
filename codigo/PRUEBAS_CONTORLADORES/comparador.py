@@ -20,7 +20,6 @@ from encoders import cargar_calibracion
 from enlace import abrir_enlace
 from imu_bno055 import ImuBNO055, ImuSimulada
 import limites as LIM
-from mpc_delta import pesos_tarea
 from trayectoria import DT, Trayectoria
 from resultados import exceso_perpendicular, json_atomico, metricas, vibracion
 
@@ -28,7 +27,7 @@ from resultados import exceso_perpendicular, json_atomico, metricas, vibracion
 RAIZ = Path(__file__).resolve().parent
 PROYECTO = RAIZ.parent
 MODOS = {"cinematica": "Solo cinemática", "pd": "PD de posición", "pi": "PI de velocidad",
-         "pd_pi": "PD → PI en cascada", "mpc": "MPC articular"}
+         "pd_pi": "PD → PI en cascada"}
 H7 = dict(kpp=7, kdp=.01, kpv=.12, kiv=.60, alfa=.4, beta=.06, slew=40000, vmax=2500)
 LAZO = {
     "kpp": ("Kp de posición", 0, 200),
@@ -39,16 +38,6 @@ LAZO = {
     "beta": ("Beta del observador", 0, .5),
     "slew": ("Aceleración (cuentas/s²)", 1000, H7["slew"]),
     "vmax": ("Velocidad (cuentas/s)", 500, H7["vmax"]),
-}
-MPC = dict(horizonte=25, jerk_deg_s3=5000, wq=1., wj=.002, wa=.001, wN=5., w_lateral=1.)
-AJUSTES_MPC = {
-    "horizonte": ("Horizonte (pasos)", 5, 60),
-    "jerk_deg_s3": ("Jerk máximo (°/s³)", 100, 100000),
-    "wq": ("Peso de seguimiento (wq)", .000001, 1000),
-    "wj": ("Peso de jerk (wj)", .000001, 10),
-    "wa": ("Peso de aceleración (wa)", 0, 1000),
-    "w_lateral": ("Peso de aceleración lateral", 0, 1000),
-    "wN": ("Peso del último paso (wN)", 0, 1000),
 }
 INACTIVAS = {"pd": ("kpv", "kiv"), "pi": ("kpp", "kdp"), "pd_pi": ()}
 ASENTAMIENTO = .5
@@ -70,9 +59,9 @@ class RegistroEnVivo:
 def campos_controlador(modo):
     if modo == "cinematica":
         return {}
-    rangos, valores = (AJUSTES_MPC, MPC) if modo == "mpc" else (LAZO, H7)
+    rangos, valores = LAZO, H7
     return {k: dict(etiqueta=etiqueta, defecto=valores[k], min=minimo, max=maximo,
-                    entero=k == "horizonte")
+                    entero=False)
             for k, (etiqueta, minimo, maximo) in rangos.items() if k not in INACTIVAS.get(modo, ())}
 
 
@@ -546,22 +535,6 @@ class Comparador:
                 raise RuntimeError("Las ganancias leídas no coinciden con el controlador seleccionado.")
             if not hw.lazo_cerrado():
                 raise RuntimeError("El firmware no activó el controlador.")
-        elif modo == "mpc":
-            horizonte = ajustes["horizonte"]
-            pesos = {k: ajustes[k] for k in ("wq", "wj", "wa", "wN")}
-            hw.usar_mpc(N=horizonte, jmax_dps3=ajustes["jerk_deg_s3"], **pesos)
-            resumen["mpc"] = dict(ajustes, realimentacion_articular=False)
-            peso_lateral = ajustes["w_lateral"]
-            if peso_lateral:
-                velocidades = tr.evaluar(t)[1]
-                rapidez = np.linalg.norm(velocidades, axis=1)
-                en_movimiento = rapidez > 1e-6
-                tangentes = np.zeros_like(velocidades)
-                tangentes[en_movimiento] = velocidades[en_movimiento] / rapidez[en_movimiento, None]
-                proyecciones = np.eye(3) - tangentes[:, :, None] * tangentes[:, None, :]
-                proyecciones[~en_movimiento] = 0
-                aceleracion_ref = np.gradient(art[:, 2], DT, axis=0)
-                aceleracion_ref = np.gradient(aceleracion_ref, DT, axis=0)
         else:
             pasos = self.cfg.a_pasos(art[:, 2])
             if np.max(np.abs(np.diff(pasos, axis=0))) / DT > .95 * hw.maxsps:
@@ -571,12 +544,9 @@ class Comparador:
         antes = time.monotonic()
         if cerrado:
             hw.enviar_ref(art[0, 0], np.zeros(3), round(latencia*1000))
-        elif modo == "cinematica":
+        else:
             # Lleva la posición de aproximación al primer punto antes del inicio de referencia.
             hw.mover_pasos(pasos[0], round(latencia*1000))
-        else:
-            # Se programa un segmento de reposo como origen común de la referencia.
-            hw.mover_pasos(hw.q, round(latencia*1000))
         t_cola = time.monotonic()
         origen = (antes+t_cola)/2 + latencia
         epoch = time.time() + (origen-time.monotonic())
@@ -596,15 +566,6 @@ class Comparador:
             if j < len(t):
                 if cerrado:
                     hw.enviar_ref(art[j, 0], art[j, 1], 20)
-                elif modo == "mpc":
-                    idx = np.minimum(np.arange(j, j+horizonte), len(t)-1)
-                    jacobianos = np.empty((horizonte, 3, 3)) if peso_lateral else None
-                    W = pesos_tarea(p[idx]*.001, lambda pos: ds.delta_ik(pos, ds.p), paso=5,
-                                    jacobianos=jacobianos)
-                    lateral = None
-                    if peso_lateral:
-                        lateral = (proyecciones[idx] @ jacobianos, aceleracion_ref[idx], peso_lateral)
-                    hw.paso_mpc(art[idx, 2], W, DT, aceleracion_lateral=lateral)
                 else:
                     hw.mover_pasos(pasos[j], round(DT*1000))
             consulta = time.monotonic()

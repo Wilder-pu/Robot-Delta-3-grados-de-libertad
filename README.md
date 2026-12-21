@@ -62,9 +62,9 @@ Cada prueba vive en su carpeta numerada; los resultados de cada una están en la
 |---|---|
 | `analisis/` | Scripts de análisis y sus salidas en `analisis/salida/`: `corridas.csv` (una fila por corrida de la prueba 01), tablas `fase4_*.csv`, los `RESULTADOS*.md` con la estadística, `figuras/` (todas las figuras generadas) y `figuras_articulo/` (las figuras numeradas del artículo, con sus pies en `PIES_DE_FIGURA.md`) |
 | `protocolo/` | Planes de corridas congelados, cada uno con su huella SHA-256, y huellas del código |
-| `codigo/` | Firmware de la STM32 (original y la variante de la prueba 03), cinemática, controlador, enlace con la placa, scripts de las pruebas y código heredado de etapas previas |
+| `codigo/` | Solo lo que se usó en el artículo: firmware de la STM32 (original y la variante de la prueba 03), cinemática, límites, encoders, enlace con la placa, `PRUEBAS_CONTORLADORES/` (banco de medición `comparador.py`, trayectorias y métricas), `interfaz_articulo1/` (sesión con el robot, visión y calibración XY) y los scripts de las pruebas en `pruebas/`. Tras la toma de datos se retiró el código del control predictivo (MPC), el visor web y las interfaces gráficas, que no intervinieron; el comportamiento de los modos usados (abierto y cerrado PD→PI) no cambió. Las huellas de `protocolo/` corresponden al código tal como estaba al congelarlo (están en el historial de git) |
 | `docs/` | Plan del artículo, borrador (`BORRADOR_articulo1.md`), notas de calibración e informes de cada sesión de trabajo (`docs/sesiones/`) |
-| `documentos/` | Documentos de referencia previos al estudio |
+| `documentos/` | Derivación de la cinemática del robot delta (`Cinematica_robot_Delta.pdf`) |
 
 ## Resultados
 Estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/salida/RESULTADOS.md) (prueba 01), [`RESULTADOS_FASE4.md`](analisis/salida/RESULTADOS_FASE4.md) (pruebas 02–04), [`RESULTADOS_BRECHA.md`](analisis/salida/RESULTADOS_BRECHA.md), [`RESULTADOS_05_exposicion.md`](analisis/salida/RESULTADOS_05_exposicion.md) y [`RESULTADOS_06_exposicion.md`](analisis/salida/RESULTADOS_06_exposicion.md). El texto del artículo está en [`docs/BORRADOR_articulo1.md`](docs/BORRADOR_articulo1.md) y sus figuras numeradas en `analisis/salida/figuras_articulo/`.

@@ -288,7 +288,7 @@ class Fisico:
         self.ena = True; self.bomba = False; self.valvula = False             # ENA de los drivers / bomba encendida / válvula energizada (= abierta)
         self.cap_ena = False; self.cap_vent = False                           # opciones que trae el firmware (se leen con V)
         self._caps_leidas = False; self.pasos_rev_fw = None
-        self.mpc = None; self.busca_z = 0; self.W = 200; self.W_para = True  # pasos de búsqueda Z (0 = solo finales)
+        self.busca_z = 0; self.W = 200; self.W_para = True  # pasos de búsqueda Z (0 = solo finales)
         # ---- encoders / lazo cerrado (firmware 4)
         self.cap_enc = self.cap_idx = self.cap_lazo = False; self.cpr = 8000; self.ref_libres = 7
         self.enc = np.zeros(3); self.paro_seg = False; self.lazo = False; self.rvacios = 0
@@ -320,7 +320,6 @@ class Fisico:
         self.z_vistos = [False] * 3; self.z_rel = [0, 0, 0]
         if self.cap_idx and self.busca_z != 0: self.indices()
         if self.cap_enc: self._asentar_cero_enc()
-        if self.mpc is not None: self.mpc.fijar_estado(self.cfg.a_theta(self.q))
         return self.homed
 
     def _asentar_cero_enc(self):
@@ -414,7 +413,6 @@ class Fisico:
 
     def parar(self):
         self._cmd("S"); self.estado(); self.q = self.pos.copy(); self.v[:] = 0
-        if self.mpc is not None: self.mpc.fijar_estado(self.cfg.a_theta(self.q))       # el formador del MPC parte de reposo donde se quedó
 
     # ---- ENA de los drivers y ventosa
     def habilitar(self, on=True):
@@ -422,7 +420,6 @@ class Fisico:
         que repetir homing(). Lanza ErrorFirmware('err sin_pin_enable') si el firmware no trae ENA."""
         self._cmd("E 1" if on else "E 0")
         self.estado(); self.q = self.pos.copy(); self.v[:] = 0
-        if self.mpc is not None: self.mpc.fijar_estado(self.cfg.a_theta(self.q))
         return self.ena
 
     def set_bomba(self, on):
@@ -508,38 +505,6 @@ class Fisico:
             if r.startswith("ok"): self.libres = int(r.split()[1]); return
             self.tr.esperar(0.005)                               # "busy": reintenta
         raise ErrorFirmware("la cola del Arduino no se libera")
-
-    # ---- MPC (control predictivo basado en modelo)
-    def usar_mpc(self, N=25, jmax_dps3=5000.0, **pesos):
-        """Activa el MPC como generador de trayectoria con anticipación. Llamar DESPUÉS de homing() e iniciar().
-        El MPC ve la referencia de los próximos N*seg_ms ms, la suaviza respetando velocidad / aceleración / JERK articular
-        (los de Config) y manda al Arduino posiciones con fracciones de paso: es lo que elimina los tirones del limitador."""
-        import mpc_delta as M
-        c = self.cfg
-        vmax = min(c.vmax_dps * math.pi / 180, 0.8 * self.maxsps / c.pasos_por_rad)       # rad/s (el firmware limita a MAX_SPS)
-        self.mpc = M.MPC(dt=c.seg_ms / 1000.0, N=N, vmax=vmax, amax=math.radians(c.amax_dps2), jmax=math.radians(jmax_dps3),
-                         planta=None, **pesos)
-        self.mpc.fijar_estado(c.a_theta(self.q))
-        return self.mpc
-
-    def paso_mpc(self, ref_theta, W, dt, aceleracion_lateral=None):
-        """ref_theta (N,3): ángulos de motor deseados (rad, rel. a la referencia) para los próximos N periodos (el primero es el
-        del final de ESTE periodo). W (N,3,3): peso de tarea (mpc_delta.pesos_tarea). Envía 1 segmento de dt s y devuelve el
-        ángulo (rad) que tendrá el robot al terminarlo."""
-        c = self.cfg
-        zc, _ = self.mpc.resolver(np.zeros(3), ref_theta, W, aceleracion_lateral=aceleracion_lateral)
-        q_des = np.asarray(c.a_pasos(zc[:, 0]), float)
-        tope = 0.95 * self.maxsps * dt                                      # el firmware rechaza más de MAX_SPS
-        q_nuevo = np.clip(self.q + np.clip(q_des - self.q, -tope, tope), self.lo, self.hi)
-        if np.any(np.abs(q_nuevo - q_des) > 1e-9):                          # se recortó por límites: el formador debe saberlo
-            self.mpc.zc[:, 0] = c.a_theta(q_nuevo); self.mpc.zc[:, 1:] = 0.0
-        self.v = (q_nuevo - self.q) / dt; self.q = q_nuevo
-        self.mover_pasos(self.q, int(round(dt * 1000)))
-        return c.a_theta(np.rint(self.q * self.frac) / self.frac)
-
-    def mpc_en_reposo(self):
-        z = self.mpc.zc
-        return bool(np.all(np.abs(z[:, 1]) < 2e-3) and np.all(np.abs(z[:, 2]) < 0.05))
 
     # ---- limitador articular + envío
     def paso(self, theta_des, dt):
