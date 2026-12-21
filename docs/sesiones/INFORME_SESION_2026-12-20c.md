@@ -49,3 +49,9 @@
 
 ## Para retomar
 Leer este informe y `INFORME_SESION_2026-12-20b.md`. Los motores están apagados; `delta-rpi5` detenido.
+
+## Actualización posterior (20/12/2026)
+- Ficha 0.5: motor NEMA 23 serie 57HS de JSS Motor, 1,8° (la página lista 57HS, no 23HS; el código exacto del modelo no se conoce). Se retira el hash del firmware de la ficha por indicación del usuario. M2 y M3 con el mismo ángulo de HOME que M1 (así estaba establecido).
+- Retardo cámara–encoders ≈ 0,173 s por estimación (sin LED): el usuario lo da por bueno; la 0.2 queda cerrada con ese método.
+- **Prueba 05 omitida:** el robot no está pensado para cargas; el estudio se limita a la precisión del movimiento. Queda fuera del artículo 1 (figura 7 también).
+- Pendiente de lo anterior: solo la 03 (MAX_SPS + firmware), si el usuario la quiere, y el análisis/redacción.

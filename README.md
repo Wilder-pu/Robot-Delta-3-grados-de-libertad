@@ -7,7 +7,7 @@ Este repositorio reúne las pruebas, los datos y los resultados de un estudio qu
 |---|---|
 | Robot | Delta de 3 GDL; recorrido de cada brazo ≈ 30°; trabajo a z = −350 mm |
 | Cómputo | Raspberry Pi 5 (trayectorias, registro, cámara) y STM32F407 «F4VE» (genera los pulsos y corre el lazo de control) |
-| Actuación | 3 motores NEMA 23 con drivers DM556 a 25 000 pulsos/vuelta |
+| Actuación | 3 motores NEMA 23 (serie 57HS, 1,8°) con drivers DM556 a 25 000 pulsos/vuelta |
 | Medición propia | Encoders de 8000 cuentas/vuelta (≈ 0,32 cuentas por paso); IMU BNO055 en el efector |
 | Medición independiente | Cámara USB 1080p a 30 fps que sigue un cuadrado negro de 10 mm en el efector; incertidumbre en reposo 0,016 mm RMS |
 
@@ -25,7 +25,7 @@ Este repositorio reúne las pruebas, los datos y los resultados de un estudio qu
 | `02_pasos_perdidos_y_deriva/` | 20 vueltas seguidas, 2 modos × 2 velocidades × 3 réplicas (12 corridas) | Completa |
 | `03_estres_velocidad/` | Velocidad y aceleración hasta perder pasos | Pendiente |
 | `04_iso9283_punto_a_punto/` | 5 puntos × 30 llegadas, exactitud (AP) y repetibilidad (RP), 24 corridas | Completa |
-| `05_perturbacion/` | Empujón o masa colgada y recuperación | Pendiente |
+| `05_perturbacion/` | Perturbación y recuperación | No se realiza: el estudio se limita a la precisión del movimiento |
 
 ## Resultados
 Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/salida/RESULTADOS.md) y figuras en `analisis/salida/figuras/`. Son resultados preliminares: falta el análisis estadístico de las pruebas 02 y 04.
@@ -59,7 +59,6 @@ Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/sa
 ## Limitaciones conocidas
 - La relación cámara–robot se desplaza ≈ 1–2,7 mm entre sesiones, sin causa identificada; se corrige por traslación medida al inicio de cada prueba y se declara.
 - El ángulo de HOME del código (34,77°) difiere ≈ 0,8° del medido en el motor 1 (33,975°).
-- Falta el modelo exacto del motor y el hash del firmware en la ficha de la plataforma.
 - Los vídeos (`.avi`, ≈ 2 GB) no se versionan y quedan solo en la Raspberry.
 
 ## Estructura
