@@ -25,3 +25,6 @@ codigo/datos/token.txt
 *.pem
 *.key
 .env
+
+# Intento preliminar de la sesión 1 (interrumpido y repetido completo; solo queda en la Raspberry)
+01_figuras_abierto_vs_cerrado/sesion_1_preliminar_interrumpida/
