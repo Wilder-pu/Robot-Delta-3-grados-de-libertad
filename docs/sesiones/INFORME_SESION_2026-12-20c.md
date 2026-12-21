@@ -74,3 +74,4 @@ Réplicas 2 y 3 (P03_021–060) hechas en ≈ 35 min. En total 54 corridas compl
 - Hallazgo nuevo: en la 04 la repetibilidad del cerrado vista por la cámara (RP 0,18–0,59 mm) es peor que la del abierto (0,05–0,17 mm), aunque la exactitud mejora de 2,2 a 0,26 mm.
 - Borrador de métodos y resultados: `docs/BORRADOR_articulo1.md`.
 - Queda: causa de la brecha cámara–encoders y del corrimiento XY, figura 7 (omitida con la 05), revisión de `docs/PLAN_ARTICULO1.md`, redacción de introducción/discusión.
+- Sesión guardada y Pi apagada (`shutdown`) el 21/12/2026. Al volver: `delta-rpi5` arranca solo y ocupa el puerto (pararlo con `sudo systemctl stop delta-rpi5`); firmware en la placa: original (MAX_SPS 8000).
