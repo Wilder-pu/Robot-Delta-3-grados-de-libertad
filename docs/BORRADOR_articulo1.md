@@ -20,6 +20,8 @@ La pregunta es: **¿los encoders mejoran la precisión real del efector de un ro
 2. *20 vueltas* (02): círculo R50, 300 y 450 mm/s, 2 modos × 3 réplicas.
 3. *Estrés de velocidad* (03): círculo R50 × 5 vueltas, 500–950 mm/s (paso 50), 2 modos × 3 réplicas, con un firmware con `MAX_SPS` 15 000 (original 8000) y límites del controlador `vmax` 5000 cuentas/s y `slew` 110 000 cuentas/s² (solo en esta prueba); umbral de seguridad 200 cuentas.
 4. *ISO 9283* (04): 5 puntos (centro y (±60, ±60) mm) × 30 llegadas, 100 y 300 mm/s, 2 modos; AP = distancia del baricentro al punto mandado y RP = l̄ + 3 S_l. Umbral de seguridad 80 cuentas en lazo abierto (la discrepancia del motor 2 depende de la postura y llega a 40).
+5. *Exposición fija* (05): círculo R50 × 3 vueltas en cerrado, 100, 300 y 450 mm/s, exposición fija de 6 y 2 ms, 3 réplicas por celda (18 corridas), para diagnosticar la brecha cámara–encoders.
+6. *Exposición automática frente a fija* (06): círculo R50 × 2 vueltas en cerrado, 100, 200, 300 y 450 mm/s, exposición automática y fija de 6 ms intercaladas al azar en la misma sesión, 3 réplicas por celda (24 corridas).
 
 **Estadística.** ANOVA sobre el logaritmo de la métrica con modo, figura, velocidad, sesión e interacciones; pruebas pareadas de Wilcoxon; Mann–Whitney y Spearman en las pruebas 02–04; IC95 por remuestreo (bootstrap). Las comparaciones con n = 3 por celda son descriptivas.
 
