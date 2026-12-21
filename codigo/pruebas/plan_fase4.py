@@ -33,3 +33,8 @@ escribir("plan_fase4_03_estres.csv", [dict(id=f"P03_{i+1:03d}", orden=i + 1, **f
 f06 = [dict(modo="cerrado", v_mm_s=v, exp_100us=e, replica=r, vueltas=3, z_mm=-350) for v in (100, 300, 450) for e in (60, 20) for r in (1, 2, 3)]
 rnd.shuffle(f06)
 escribir("plan_fase4_06_exposicion.csv", [dict(id=f"P06_{i+1:03d}", orden=i + 1, **f) for i, f in enumerate(f06)], ["id", "orden", "modo", "v_mm_s", "exp_100us", "replica", "vueltas", "z_mm"])
+
+# 07: verificación en la misma sesión de que la brecha depende de la exposición. Círculo R50 × 2 vueltas, solo cerrado, 4 velocidades × exposición {automática (0), 6 ms fijos (60)} × 3 réplicas = 24, intercaladas al azar.
+f07 = [dict(modo="cerrado", v_mm_s=v, exp_100us=e, replica=r, vueltas=2, z_mm=-350) for v in (100, 200, 300, 450) for e in (0, 60) for r in (1, 2, 3)]
+rnd.shuffle(f07)
+escribir("plan_fase4_07_exposicion_auto_vs_fija.csv", [dict(id=f"P07_{i+1:03d}", orden=i + 1, **f) for i, f in enumerate(f07)], ["id", "orden", "modo", "v_mm_s", "exp_100us", "replica", "vueltas", "z_mm"])

@@ -1,0 +1,18 @@
+{
+ "vueltas": 2,
+ "e1_cuentas_vuelta0": 0.0,
+ "e1_cuentas_vuelta2": 0.0,
+ "deriva_e1_cuentas_por_vuelta": 8.673453152434539e-17,
+ "e2_cuentas_vuelta0": 0.0,
+ "e2_cuentas_vuelta2": 0.0,
+ "deriva_e2_cuentas_por_vuelta": -8.673453152434539e-17,
+ "e3_cuentas_vuelta0": 0.0,
+ "e3_cuentas_vuelta2": 0.0,
+ "deriva_e3_cuentas_por_vuelta": 0.0,
+ "deteccion_fraccion": 0.9981,
+ "e_max_abs_cuentas": [
+  3.0,
+  3.0,
+  3.0
+ ]
+}
