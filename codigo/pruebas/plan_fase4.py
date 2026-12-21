@@ -18,3 +18,12 @@ escribir("plan_fase4_02_vueltas.csv", [dict(id=f"P02_{i+1:03d}", orden=i + 1, **
 f04 = [dict(modo=m, v_mm_s=v, bloque=b, ciclos=5, espera_s=1.0, z_mm=-350) for m in ("abierto", "cerrado") for v in (100, 300) for b in range(1, 7)]
 rnd.shuffle(f04)
 escribir("plan_fase4_04_iso9283.csv", [dict(id=f"P04_{i+1:03d}", orden=i + 1, **f) for i, f in enumerate(f04)], ["id", "orden", "modo", "v_mm_s", "bloque", "ciclos", "espera_s", "z_mm"])
+
+# 03: estrés de velocidad, círculo R50 × 5 vueltas, v = 500…950 mm/s (paso 50; 7650–14500 pasos/s, firmware MAX_SPS 15000), 2 modos × 3 réplicas = 60.
+# Orden: por réplica, velocidad ascendente; en cada escalón el orden de los modos es aleatorio (semilla fija). Umbral 200 cuentas, ventana del firmware 300.
+f03 = []
+for r in (1, 2, 3):
+    for v in range(500, 951, 50):
+        ms = ["abierto", "cerrado"]; rnd.shuffle(ms)
+        f03 += [dict(modo=m, v_mm_s=v, replica=r, vueltas=5, z_mm=-350) for m in ms]
+escribir("plan_fase4_03_estres.csv", [dict(id=f"P03_{i+1:03d}", orden=i + 1, **f) for i, f in enumerate(f03)], ["id", "orden", "modo", "v_mm_s", "replica", "vueltas", "z_mm"])

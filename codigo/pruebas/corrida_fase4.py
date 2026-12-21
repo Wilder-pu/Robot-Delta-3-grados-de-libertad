@@ -15,7 +15,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path[:0] = [str(AQUI)]
 import corrida as C                                      # detectar_video, MODOS, GAN, H7, SesionRobot (sin ejecutar main)
 import comparador as CM   # umbral de seguimiento (módulo congelado; se fija aquí por corrida, no se edita)
-from trayectorias_fase4 import TrayectoriaVueltas, TrayectoriaPuntoAPunto
+from trayectorias_fase4 import TrayectoriaVueltas, TrayectoriaPuntoAPunto, TrayectoriaEstres
 from robot import SesionRobot
 from datetime import datetime  # noqa: F811
 
@@ -65,7 +65,7 @@ def analizar_puntos(carpeta, tr, cam, epoch):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prueba", required=True, choices=["02", "04"]); ap.add_argument("--plan", required=True); ap.add_argument("--salida", required=True)
+    ap.add_argument("--prueba", required=True, choices=["02", "03", "04"]); ap.add_argument("--plan", required=True); ap.add_argument("--salida", required=True)
     ap.add_argument("--ids", default=""); ap.add_argument("--puerto", default="/dev/delta_stm32"); ap.add_argument("--sin-camara", action="store_true")
     ap.add_argument("--verificar-xy", action="store_true"); ap.add_argument("--nota", default="")
     a = ap.parse_args()
@@ -80,6 +80,12 @@ def main():
     modelo = ModeloXY()
     ses = SesionRobot(a.puerto, salida / "_banco"); ses.igualar_limites_lazo_abierto(True)
     registro = []
+    saturados = set()          # prueba 03: (modo, réplica) que ya superó el umbral; no se sube más la velocidad en esa serie
+    if a.prueba == "03":       # ventana del firmware 300 (la de comparador es 120 y cortaría antes que el umbral de 200 cuentas)
+        import delta_fisico as DF
+        _conf = DF.Fisico.configurar_encoders
+        def _conf300(self, ventana=200, *args, **kw): return _conf(self, 300, *args, **kw)
+        DF.Fisico.configurar_encoders = _conf300
     try:
         ses.abrir()
         if a.verificar_xy and cam is not None:                       # igual que corrida.py, con los puntos hasta ±60 mm (zona de la prueba 04)
@@ -103,7 +109,11 @@ def main():
             prev = salida / ident / "corrida.json"
             if prev.exists() and json.loads(prev.read_text()).get("estado") == "completo":
                 print(f"== {ident}: ya completa, se omite ==", flush=True); continue
-            tr = TrayectoriaVueltas(v, 100.0, int(f["vueltas"])) if a.prueba == "02" else TrayectoriaPuntoAPunto(v, int(f["ciclos"]), float(f["espera_s"]))
+            if a.prueba == "03" and (modo, f["replica"]) in saturados:
+                print(f"== {ident}: se omite ({modo}, réplica {f['replica']} ya superó el umbral a menor velocidad) ==", flush=True); continue
+            if a.prueba == "02": tr = TrayectoriaVueltas(v, 100.0, int(f["vueltas"]))
+            elif a.prueba == "03": tr = TrayectoriaEstres(v, 100.0, int(f["vueltas"]))
+            else: tr = TrayectoriaPuntoAPunto(v, int(f["ciclos"]), float(f["espera_s"]))
             print(f"== {ident}: {modo} {a.prueba} v={v:g} ({tr.duracion:.0f} s) ==", flush=True)
             homing_c = None
             if registro:
@@ -113,7 +123,7 @@ def main():
                     if info is not None: break
                 if info is None: raise RuntimeError(f"El homing previo a {ident} falló dos veces: {err}")
                 homing_c = dict(cuentas_antes_del_cero=antes, intentos=intento)
-            umbral = 80 if (a.prueba == "04" and modo == "abierto") else 40
+            umbral = 200 if a.prueba == "03" else (80 if (a.prueba == "04" and modo == "abierto") else 40)
             CM.UMBRAL_SEGUIMIENTO = umbral; meta_umbral = umbral
             avi = salida / f"{ident}.avi"; tim = salida / f"{ident}_tiempos.csv"
             if cam is not None: cam.grabar(avi)
@@ -128,7 +138,7 @@ def main():
                 if cam is not None:
                     camdat, frac = C.detectar_video(avi, tim, carpeta, V, modelo, -350.0)
                     if frac >= 0.95: avi.unlink(missing_ok=True)
-                an = (analizar_vueltas if a.prueba == "02" else analizar_puntos)(carpeta, tr, camdat, epoch); an["deteccion_fraccion"] = round(frac, 4)
+                an = (analizar_puntos if a.prueba == "04" else analizar_vueltas)(carpeta, tr, camdat, epoch); an["deteccion_fraccion"] = round(frac, 4)
                 seg = np.genfromtxt(carpeta / "seguimiento.csv", delimiter=",", names=True)
                 an["e_max_abs_cuentas"] = [float(np.nanmax(np.abs(seg[k]))) for k in ("e1", "e2", "e3")]
                 print("  ", json.dumps({k: (round(x, 3) if isinstance(x, float) else x) for k, x in an.items() if not isinstance(x, list)}), flush=True)
@@ -137,6 +147,10 @@ def main():
                 print("  INCOMPLETA:", res.get("error"), flush=True)
             (carpeta / "corrida.json").write_text(json.dumps(meta, indent=1, default=str)); (carpeta / "analisis_fase4.json").write_text(json.dumps(an, indent=1))
             registro.append(dict(id=ident, estado=meta["estado"], analisis=an))
+            if a.prueba == "03":   # estrés: superar el umbral o frenar el firmware es el resultado; se sigue con las demás series
+                if res.get("estado") != "completo" or (an and max(an.get("e_max_abs_cuentas", [0])) > umbral):
+                    saturados.add((modo, f["replica"])); print(f"  umbral/paro en {ident}: no se sube más la velocidad en ({modo}, réplica {f['replica']}).", flush=True)
+                time.sleep(3); continue
             if res.get("estado") != "completo": print("Se detiene la sesión tras una corrida incompleta.", flush=True); break
             if an and max(an.get("e_max_abs_cuentas", [0])) > umbral: print(f"Umbral de {umbral} cuentas superado: se detiene la sesión (resultado, no error).", flush=True); break
             time.sleep(3)

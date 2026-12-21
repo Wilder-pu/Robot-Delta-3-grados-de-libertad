@@ -82,3 +82,15 @@ class TrayectoriaPuntoAPunto(_Base):
         u = ((t - self.t_seg[k]) / dur)[:, None]
         a, b = self._A[k], self._B[k]
         return a + Q(u) * (b - a), dQ(u) / dur[:, None] * (b - a)
+
+
+class TrayectoriaEstres(TrayectoriaVueltas):
+    """Prueba 03: mismo círculo de R50 que la 02 (misma ley de tiempo), sin el tope de 500 mm/s: hasta 1000 mm/s (límite real: MAX_SPS del firmware)."""
+    nombre = "estres"
+
+    def __init__(self, velocidad, diametro=100.0, vueltas=5, centro=(0.0, 0.0, -350.0)):
+        if not 5 <= velocidad <= 1000: raise ValueError("velocidad fuera de 5–1000 mm/s")
+        super().__init__(500.0, diametro, vueltas, centro)
+        self.vel = float(velocidad); self.t_vuelta = max(self.t_min, 1.875 * math.pi * self.tamano / self.vel)
+        self._dur = [self.t_vuelta] * self.vueltas
+        self._cerrar("circulo_estres", dict(vueltas=self.vueltas, diametro_mm=self.tamano, t_vuelta_s=self.t_vuelta))
