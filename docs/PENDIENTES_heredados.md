@@ -31,4 +31,3 @@ Leyenda: 🔴 bloquea las corridas, 🟠 hay que resolverlo antes de congelar el
 - [ ] **Masas, datos del motor y del driver:** modelo NEMA23, corriente, micropasos y DIP del DM556, y BOM.
 - [ ] **Calibración de la cámara:** intrínseca con el tablero (al menos 15 fotos) y homografía al plano de Z = −255,94 mm.
 - [ ] **Calibración cinemática estática:** 20 a 30 puntos en 2 o 3 alturas, comparando comando, FK y cámara.
-- [ ] **IMU:** ruido y sesgo en reposo, frecuencia real y alineación de ejes.

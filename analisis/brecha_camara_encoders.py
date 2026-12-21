@@ -1,15 +1,14 @@
 """Diagnóstico de la brecha cámara–encoders (Fase 3). Salida: salida/RESULTADOS_BRECHA.md
 1) Residuo cámara − FK (retardo ajustado por corrida), por modo y velocidad.
 2) Redondez del círculo (residuo radial tras ajustar centro y radio) vista por la cámara y por los encoders.
-3) Vibración del efector (IMU, 4–35 Hz) y su equivalente en desplazamiento a 17 Hz.
-4) Cuadros sin detección por velocidad y figura."""
+3) Cuadros sin detección por velocidad y figura."""
 import glob, json
 from pathlib import Path
 import numpy as np, pandas as pd
 RAIZ = Path(__file__).resolve().parents[1]; S = RAIZ / "analisis/salida"; MD = []
 md = lambda s="": MD.append(s)
 def tabla(df): return df.to_markdown()
-R1, R2, R3, R4 = [], [], [], []
+R1, R2, R4 = [], [], []
 for d in sorted(glob.glob(str(RAIZ / "01_figuras_abierto_vs_cerrado/sesion_*/S?_???"))):
     d = Path(d)
     if not d.is_dir(): continue
@@ -21,7 +20,6 @@ for d in sorted(glob.glob(str(RAIZ / "01_figuras_abierto_vs_cerrado/sesion_*/S?_
     seg = np.genfromtxt(d / "seguimiento.csv", delimiter=",", names=True)
     ven = (tc >= 0) & (tc <= dur); ok = np.isfinite(cam["x_mm"]) & ven; v = float(c["v_mm_s"]); modo = c["modo"]
     R4.append(dict(figura=c["figura"], v=v, malos=int(ven.sum() - ok.sum()), n=int(ven.sum())))
-    R3.append(dict(modo=modo, v=v, figura=c["figura"], vib=r["vibracion"]["rms_4_35_m_s2"]))
     if ok.sum() < 20: continue
     tf, fx, fy = seg["t_s"], seg["enc_x_mm"], seg["enc_y_mm"]; mejor = None
     for lag in np.arange(-0.1, 0.4, 0.005):
@@ -44,11 +42,8 @@ md("## 1. Residuo cámara − cinemática directa (retardo ajustado por corrida;
 md(tabla(pd.DataFrame(R1).groupby(["modo", "v"])[["lag_s", "resid_rms_mm", "resid_sin_traslacion_mm", "a_lo_largo_mm", "transversal_mm"]].mean().round(3))); md()
 md("## 2. Redondez del círculo (mm RMS tras ajustar centro y radio)\n")
 md(tabla(pd.DataFrame(R2).groupby(["modo", "v"]).mean().round(3))); md()
-v3 = pd.DataFrame(R3); v3 = v3[v3.figura == "circulo_R50"].groupby(["modo", "v"]).vib.mean().unstack(0)
-md("## 3. Vibración del efector (IMU 4–35 Hz, m/s² RMS) y desplazamiento equivalente a 17 Hz (mm)\n")
-md(tabla(pd.concat([v3.round(2).add_prefix("a_"), (v3 / (2 * np.pi * 17) ** 2 * 1000).round(3).add_prefix("x17_")], axis=1))); md()
 d4 = pd.DataFrame(R4); g = d4.groupby("v")[["malos", "n"]].sum(); g["sin_deteccion_%"] = (100 * g.malos / g.n).round(1)
-md("## 4. Cuadros sin detección durante el movimiento (Fase 3)\n"); md(tabla(g)); md()
+md("## 3. Cuadros sin detección durante el movimiento (Fase 3)\n"); md(tabla(g)); md()
 g = d4.groupby("figura")[["malos", "n"]].sum(); g["sin_deteccion_%"] = (100 * g.malos / g.n).round(1); md(tabla(g))
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 COL = {"abierto": "#c0392b", "cerrado": "#1f6fb4"}

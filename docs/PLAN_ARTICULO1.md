@@ -16,7 +16,6 @@ que cambia con la postura). El lazo cerrado debe eliminarla. Es el hallazgo que 
 | 0.4 | Repetibilidad del homing: 10 homings con cámara y encoders | `repetibilidad_homing/homing_01/` | **hecho 17/12**: 10/10 correctos, cero a ±1 cuenta, efector 0,12 mm RMS. No explica el error del M2; desfase fijo cámara–FK de ≈1,2 mm (¿efector remontado?) |
 | 0.5 | Ficha de la plataforma: geometría, masas, motor/driver, versión de firmware y hash | `ficha_plataforma/` | **hecha 21/12**: motor (4,2 A, 0,9 Ω, 3,8 mH, 2,8 N·m, 1,8°), driver, masas, geometría, firmware |
 | 0.6 | Ruido en reposo de la cámara y de los encoders (marcador quieto, 30 s) | `calibracion_camara/ruido_reposo/` | **hecho 17/12**: cámara 0,016 mm RMS (0,05 px), encoders 0–1 cuenta; un registro contaminado por ráfagas de ~4 mm sin causa determinada |
-| 0.7 | IMU: ruido, sesgo, alineación de ejes (solo si se usará en este artículo) | `imu/` | opcional |
 Hecho: escala por planos (z), calibración XY previa, velocidad máxima que la cámara sigue (círculo 450 mm/s; cuadrado ≥350 mm/s pico).
 
 ## Fase 1 — Identificar el sistema (insumo del controlador nuevo)

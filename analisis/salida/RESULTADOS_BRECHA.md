@@ -42,20 +42,7 @@
 | ('cerrado', 400.0) |                1.458 |                  0.136 |
 | ('cerrado', 450.0) |                1.332 |                  0.132 |
 
-## 3. Vibración del efector (IMU 4–35 Hz, m/s² RMS) y desplazamiento equivalente a 17 Hz (mm)
-
-|   v |   a_abierto |   a_cerrado |   x17_abierto |   x17_cerrado |
-|----:|------------:|------------:|--------------:|--------------:|
-| 100 |        0.91 |        1.24 |         0.08  |         0.109 |
-| 150 |        1.6  |        2.13 |         0.14  |         0.187 |
-| 200 |        1.77 |        2.05 |         0.155 |         0.179 |
-| 250 |        2.43 |        3.01 |         0.213 |         0.264 |
-| 300 |        3.02 |        3.99 |         0.264 |         0.35  |
-| 350 |        3.84 |        4.8  |         0.336 |         0.421 |
-| 400 |        3.63 |        3.97 |         0.318 |         0.348 |
-| 450 |        3.99 |        4.08 |         0.35  |         0.358 |
-
-## 4. Cuadros sin detección durante el movimiento (Fase 3)
+## 3. Cuadros sin detección durante el movimiento (Fase 3)
 
 |   v |   malos |     n |   sin_deteccion_% |
 |----:|--------:|------:|------------------:|

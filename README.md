@@ -8,7 +8,7 @@ Este repositorio reúne las pruebas, los datos y los resultados de un estudio qu
 | Robot | Delta de 3 GDL; recorrido de cada brazo ≈ 30°; trabajo a z = −350 mm |
 | Cómputo | Raspberry Pi 5 (trayectorias, registro, cámara) y STM32F407 «F4VE» (genera los pulsos y corre el lazo de control) |
 | Actuación | 3 motores NEMA 23 bipolares (1,8°, 4,2 A, 0,9 Ω, 3,8 mH, 2,8 N·m) con drivers DM556 a 25 000 pulsos/vuelta |
-| Medición propia | Encoders de 8000 cuentas/vuelta (≈ 0,32 cuentas por paso); IMU BNO055 en el efector |
+| Medición propia | Encoders de 8000 cuentas/vuelta (≈ 0,32 cuentas por paso) |
 | Medición independiente | Cámara USB 1080p a 30 fps que sigue un cuadrado negro de 10 mm en el efector; incertidumbre en reposo 0,016 mm RMS |
 
 ## Método
