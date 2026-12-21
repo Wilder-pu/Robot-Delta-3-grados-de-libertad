@@ -47,13 +47,15 @@ for col, nom in (("deriva_M2", "deriva del M2 (cuentas/vuelta)"), ("desp_cam_mm"
 for m in ("abierto", "cerrado"):
     g = T2[T2.modo == m]; u, p, _ = mw(g[g.v == 300].deriva_M2, g[g.v == 450].deriva_M2); md(f"- Efecto de la velocidad (300 vs 450 mm/s), deriva del M2 en {m}: p = {p:.3g} (n = 3 + 3).")
 md("\nCon n = 3 por celda el contraste mínimo posible de Mann–Whitney es p = 0,10 (dos colas): las comparaciones entre velocidades son solo descriptivas.\n")
-fig, ax = plt.subplots(1, 3, figsize=(12, 3.6), sharex=True)
+fig, ax = plt.subplots(2, 3, figsize=(12, 6.4), sharex=True)
 for j, k in enumerate(("e1", "e2", "e3")):
     for (m, v), L in curvas.items():
-        A = np.array([x[k].values for x in L]); mu = A.mean(0)
-        ax[j].plot(L[0].vuelta, mu, color=COL[m], ls="-" if v == 300 else "--", label=f"{m} {v} mm/s"); ax[j].fill_between(L[0].vuelta, A.min(0), A.max(0), color=COL[m], alpha=.12)
-    ax[j].set_title(f"Motor {j+1}"); ax[j].set_xlabel("vuelta"); ax[j].grid(alpha=.3)
-ax[0].set_ylabel("error pasos–encoder (cuentas)"); ax[0].legend(fontsize=7); fig.tight_layout(); fig.savefig(F / "fig_02_pasos_perdidos_vs_vueltas.png", dpi=150); plt.close(fig)
+        A = np.array([x[k].values for x in L]); mu = A.mean(0); B = A - A[:, :1]; mb = B.mean(0)   # fila 2: respecto de la vuelta 0 (pasos perdidos acumulados)
+        ax[0, j].plot(L[0].vuelta, mu, color=COL[m], ls="-" if v == 300 else "--", label=f"{m} {v} mm/s"); ax[0, j].fill_between(L[0].vuelta, A.min(0), A.max(0), color=COL[m], alpha=.12)
+        ax[1, j].plot(L[0].vuelta, mb, color=COL[m], ls="-" if v == 300 else "--"); ax[1, j].fill_between(L[0].vuelta, B.min(0), B.max(0), color=COL[m], alpha=.12)
+    ax[0, j].set_title(f"Motor {j+1}"); ax[1, j].set_xlabel("vuelta"); ax[0, j].grid(alpha=.3); ax[1, j].grid(alpha=.3)
+ax[0, 0].set_ylabel("error pasos–encoder (cuentas)"); ax[1, 0].set_ylabel("pasos perdidos acumulados\n(respecto de la vuelta 0, cuentas)"); ax[0, 0].legend(fontsize=7)
+fig.tight_layout(); fig.savefig(F / "fig_02_pasos_perdidos_vs_vueltas.png", dpi=150); plt.close(fig)
 
 # ============ 03: estrés de velocidad ============
 md("\n## Prueba 03 — estrés de velocidad (círculo R50, 5 vueltas)\n")

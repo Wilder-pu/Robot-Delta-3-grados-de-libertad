@@ -20,7 +20,7 @@ que cambia con la postura). El lazo cerrado debe eliminarla. Es el hallazgo que 
 Hecho: escala por planos (z), calibración XY previa, velocidad máxima que la cámara sigue (círculo 450 mm/s; cuadrado ≥350 mm/s pico).
 
 ## Fase 1 — Identificar el sistema (insumo del controlador nuevo)
-**Hecha el 18/12/2026 (ident_01):** ganancia ≈ 0,320 (M2 +0,7–1,1 %), retardo ≈ 2–3 ms, τ < 1 ms, zona muerta ≈ 2 cuentas, sin pérdida de pasos hasta 7000 pasos/s y 4·10⁵ pasos/s²; ver `00_base_comun/identificacion/ident_01/RESULTADO.md`. Pendiente: cargas, límite real (subir MAX_SPS), saltos de la cámara.
+**Hecha el 18/12/2026 (ident_01):** ganancia ≈ 0,320 (M2 +0,7–1,1 %), retardo ≈ 2–3 ms, τ < 1 ms, zona muerta ≈ 2 cuentas, sin pérdida de pasos hasta 7000 pasos/s y 4·10⁵ pasos/s²; ver `00_base_comun/identificacion/ident_01/RESULTADO.md`. **Cerrada el 21/12/2026:** las cargas se descartaron (decisión del 14/12: la carga no es un factor) y el límite real de pasos/s se probó con la prueba 03 (`MAX_SPS` 15 000): no hay pérdida de pasos hasta 13 800 pasos/s; el tope lo pone el firmware/driver. Sin pendientes.
 Con los motores en lazo abierto y los encoders registrando, por cada motor:
 1. Escalones y barrido de velocidad de pasos → respuesta real del lazo paso→encoder: retardo, constante de tiempo, ganancia cuentas/paso (confirma 0,32).
 2. Holgura / histéresis: ir y volver al mismo punto desde ambos lados.

@@ -1,7 +1,14 @@
 # Borrador — Artículo 1: lazo abierto frente a lazo cerrado con encoders en un robot delta de 3 GDL
-*(borrador de métodos y resultados, 21/12/2026; las cifras salen de `analisis/salida/RESULTADOS.md` y `RESULTADOS_FASE4.md`)*
+*(borrador completo, 21/12/2026; las cifras salen de `analisis/salida/RESULTADOS.md`, `RESULTADOS_FASE4.md` y `RESULTADOS_BRECHA.md`)*
 
-## 1. Métodos
+## 1. Introducción
+Los robots delta de tres grados de libertad se usan donde importan la velocidad y la baja inercia: empaquetado, manipulación rápida e impresión 3D (Clavel, 1988; Merlet, 2006). Su accionamiento más económico es el motor paso a paso gobernado en lazo abierto: el controlador manda pulsos y supone que cada uno produce un paso. Esa suposición falla cuando el motor pierde pasos, cuando la ganancia real difiere de la nominal o cuando la estructura se deforma, y el controlador no tiene forma de enterarse. Añadir un encoder en cada eje cierra el lazo sobre la posición articular, pero cuesta hardware y ajuste, de modo que quien construye una plataforma de bajo costo necesita saber **cuánto gana realmente el efector** y en qué condiciones.
+
+La mejora de un lazo cerrado suele medirse con la misma señal que el lazo usa, es decir, con los encoders. Esa medida no es independiente: un lazo que sigue bien a su encoder tendrá un error pequeño por construcción, aunque el efector no esté donde se cree. Por eso este trabajo mide cada corrida con dos instrumentos: los encoders (cinemática directa) y una cámara externa calibrada que observa el efector, y reporta la diferencia entre ambos, que aquí llamamos *brecha*.
+
+La pregunta es: **¿los encoders mejoran la precisión real del efector de un robot delta de bajo costo, y en qué condiciones?** Las contribuciones son: (i) un diseño experimental congelado antes de medir (512 corridas de figuras a 100–450 mm/s, 20 vueltas seguidas, estrés de velocidad hasta 900 mm/s y puntos ISO 9283) con el mismo generador de trayectorias para ambos modos; (ii) un controlador de posición articular diseñado de cero a partir de la identificación de los motores, incluida una resonancia rotor–brazo de ≈ 17 Hz que limita la ganancia; (iii) la cuantificación del error sistemático del lazo abierto y de lo que el lazo cerrado corrige; y (iv) un diagnóstico de qué parte de lo que la cámara ve en movimiento no está en los encoders.
+
+## 2. Métodos
 **Plataforma.** Robot delta de 3 GDL (base Rb = 86,5 mm, bíceps 137,7 mm, antebrazo 340 mm, efector 25,8 mm). Tres motores paso a paso NEMA 23 bipolares (1,8°, 4,2 A, 2,8 N·m) con drivers DM556 a 25 000 pulsos/vuelta, encoders de 8000 cuentas/vuelta en el eje (≈ 0,32 cuentas por paso) y una STM32F407 que genera los pulsos a 20 kHz y ejecuta el lazo de control. Una Raspberry Pi 5 genera las trayectorias y registra los datos. Un marcador (cuadrado negro de 10 mm) en el efector es seguido por una cámara USB a 1080p/30 fps, que sirve de medida independiente.
 
 **Modos.** *Abierto:* se mandan pasos calculados con la cinemática inversa; los encoders solo registran. *Cerrado:* lazo de posición por articulación (kpp = 10 s⁻¹, sin término integral ni de velocidad) con observador de velocidad (α = 0,4; β = 0,1), diseñado de cero a partir de la identificación de los motores (ganancia 0,320 cuentas/paso, zona muerta ≈ 2 cuentas, resonancia rotor–brazo ≈ 17 Hz que limita kpp < 20) y congelado antes de medir (huellas SHA-256).
@@ -16,18 +23,46 @@
 
 **Estadística.** ANOVA sobre el logaritmo de la métrica con modo, figura, velocidad, sesión e interacciones; pruebas pareadas de Wilcoxon; Mann–Whitney y Spearman en las pruebas 02–04; IC95 por remuestreo (bootstrap). Las comparaciones con n = 3 por celda son descriptivas.
 
-## 2. Resultados
-**Figuras (512 corridas).** El lazo cerrado reduce el error de contorno medido por los encoders de 1,40 a 0,20 mm (−87 %; Wilcoxon p < 10⁻⁴³) y el medido por la cámara de 2,11 a 1,38 mm (−34 %; p < 10⁻³⁷). En abierto el error es sistemático (motor 2, ≈ 22 cuentas desde el inicio) y no depende de la velocidad. En cerrado los encoders ven 0,1–0,3 mm, pero la cámara ve de 0,57 mm (100 mm/s) a 1,9 mm (450 mm/s): una **brecha** que crece ≈ 0,36 mm por cada 100 mm/s y que los encoders no detectan (Fig. 8). Las trayectorias de la cámara (Fig. 1) muestran que a 450 mm/s ambos modos redondean esquinas; el cerrado conserva mejor la forma y el tamaño. La sesión 2 difiere de la 1 en cerrado (p = 0,003) y no en abierto (p = 0,23).
+## 3. Resultados
+**Figuras (512 corridas).** El lazo cerrado reduce el error de contorno medido por los encoders de 1,40 a 0,20 mm (−87 %; Wilcoxon p < 10⁻⁴³) y el medido por la cámara de 2,11 a 1,38 mm (−34 %; p < 10⁻³⁷). En abierto el error es sistemático (motor 2, ≈ 22 cuentas desde el inicio) y no depende de la velocidad. En cerrado los encoders ven 0,1–0,3 mm, pero la cámara ve de 0,57 mm (100 mm/s) a 1,9 mm (450 mm/s): una **brecha** que crece ≈ 0,36 mm por cada 100 mm/s y que los encoders no detectan (Fig. 8, `fig_brecha_camara_encoders`; ver la discusión: aparece igual en abierto). Las trayectorias de la cámara (Fig. 1) muestran que a 450 mm/s ambos modos redondean esquinas; el cerrado conserva mejor la forma y el tamaño. La sesión 2 difiere de la 1 en cerrado (p = 0,003) y no en abierto (p = 0,23).
 
-**20 vueltas (02).** En abierto el motor 2 deriva −0,34 cuentas/vuelta (IC95 [−0,42; −0,25]); en cerrado −0,007 [−0,02; 0,00] (Mann–Whitney p = 0,005). La cámara ve un desplazamiento acumulado de 2,12 mm [1,94; 2,37] en abierto y 1,13 mm [0,96; 1,25] en cerrado (p = 0,002) (Fig. `fig_02`).
+**20 vueltas (02).** En abierto el motor 2 deriva −0,34 cuentas/vuelta (IC95 [−0,42; −0,25]); en cerrado −0,007 [−0,02; 0,00] (Mann–Whitney p = 0,005). La cámara ve un desplazamiento acumulado de 2,12 mm [1,94; 2,37] en abierto y 1,13 mm [0,96; 1,25] en cerrado (p = 0,002) (Fig. `fig_02`: arriba el error pasos–encoder; abajo los pasos perdidos acumulados respecto de la vuelta 0, −7 a −12 cuentas en el motor 2 en abierto y ≈ 0 en cerrado).
 
 **Estrés (03).** No se perdieron pasos en ninguna de las 54 corridas ejecutadas (500–900 mm/s, hasta 13 800 pasos/s): error máximo 33 cuentas en abierto (sin tendencia con la velocidad, pendiente −0,08 ± 0,54 cuentas/100 mm/s) y 7–12 en cerrado (+1,2 ± 0,2 cuentas/100 mm/s). El límite de pérdida de pasos no se alcanzó; el tope lo fijan el firmware y la configuración del driver. A 950 mm/s la referencia excedió el margen del controlador y las seis corridas no se ejecutaron (Fig. `fig_03`).
 
 **ISO 9283 (04).** Abierto: AP 1,8–3,3 mm (2,48 mm por encoders, 2,23 mm por cámara), casi sin efecto de la velocidad, RP 0,25–0,43 mm (encoders). Cerrado: AP por encoders 0,02 mm y por cámara 0,07–0,52 mm (media 0,26 mm); la mediana del error de llegada baja de 2,19 a 0,23 mm por cámara (p < 10⁻⁹⁸). Por cámara la repetibilidad del cerrado (RP 0,18–0,59 mm) es **peor** que la del abierto (0,05–0,17 mm): el lazo cerrado acerca la media al punto, pero la dispersión entre llegadas medida por la cámara es mayor (Fig. 6).
 
-## 3. Puntos a discutir y limitaciones
-- Por qué los encoders no ven la brecha cámara–encoders (flexión, holgura de rótulas, retardo dinámico, ruido de la cámara en movimiento): sin explicar.
-- El lazo cerrado corrige lo que los encoders ven; el error restante ya no es de pasos sino de estructura/medición.
-- Ángulo de HOME del código (34,77°) ≈ 0,8° mayor que el medido en el motor 1; las 512 corridas usan 34,77°.
-- Cámara con detección de 86–99,8 % según la velocidad; en la 03 las corridas rápidas pierden cuadros.
-- Un solo ejemplar de robot y dos sesiones.
+## 4. Discusión
+**El lazo cerrado corrige el error que domina.** En lazo abierto el efector queda 2–3 mm fuera de lugar de forma casi constante con la velocidad (AP 2,2–2,5 mm en la prueba 04; contorno 2,11 mm por cámara). La causa principal es un desfase sistemático del motor 2 (≈ 22 cuentas, ≈ 1 % de diferencia de ganancia respecto de los otros dos), que no depende de la velocidad y que además crece unas 0,34 cuentas por vuelta. Con encoders el desfase desaparece: la exactitud de posición baja de 2,19 a 0,23 mm medida por cámara, y la deriva en 20 vueltas es nula. No se perdieron pasos en ninguna corrida hasta 900 mm/s (13 800 pasos/s): en este robot el lazo abierto no falla por pérdida de pasos en el rango probado, sino por un error sistemático de calibración que un lazo abierto no puede ver. El tope de velocidad lo ponen la configuración del firmware y del driver (25 000 pulsos/vuelta), no el motor, y la aceleración y la carga quedan fuera del estudio.
+
+**Qué ve la cámara que no ven los encoders.** En cerrado los encoders reportan 0,1–0,3 mm de error de contorno y la cámara 0,6–1,9 mm, con una brecha que crece con la velocidad. Un análisis posterior (`RESULTADOS_BRECHA.md`) indica que esa brecha **no es una propiedad del controlador**:
+- el residuo cámara – cinemática directa crece de ≈ 1,1 mm (100 mm/s) a ≈ 3,2 mm (450 mm/s) **casi igual en abierto y en cerrado**, y es en su mayor parte a lo largo de la trayectoria (compatible con la incertidumbre de tiempo de los cuadros, que a 30 fps es de ±16 ms), que no afecta al error de contorno;
+- el círculo visto por la cámara pierde redondez con la velocidad (de 0,14 a 1,3–1,5 mm RMS en cerrado) mientras que, visto por los encoders, se mantiene redondo (0,08–0,13 mm);
+- la vibración del efector medida con la IMU crece con la velocidad en ambos modos (≈ 0,9 → 4 m/s²), pero solo equivale a 0,1–0,4 mm si se supone 17 Hz, lo que no basta para explicar 1,4 mm;
+- la exposición de la cámara era automática (≈ 6 ms en las condiciones de luz): a 450 mm/s el marcador se desplaza ≈ 2,7 mm durante la exposición, y la fracción de cuadros sin detección sube de ≈ 1 % a ≈ 8 % entre 100 y 450 mm/s (más en la estrella, 5,4 %, y el círculo, 3,5 %, que en el cuadrado, 0,9 %).
+La interpretación más sencilla es que a velocidades altas la cámara estándar mide peor (desenfoque por movimiento, tiempo de cuadro y, posiblemente, vibración del efector que los encoders del eje no ven), y que esa degradación es común a ambos modos. Con estos datos no se puede separar la parte instrumental de la parte física; hacerlo exigiría repetir algunas corridas con exposición fija y corta, o detener el robot en puntos de la trayectoria. Por eso las diferencias sub-milimétricas se reportan con encoders y la cámara se usa como verificación de exactitud (AP), donde la mejora es de un orden de magnitud y supera con holgura la incertidumbre de la cámara.
+
+**Repetibilidad en la prueba 04.** La repetibilidad por cámara es mayor en cerrado (RP 0,18–0,59 mm) que en abierto (0,05–0,17 mm), mientras que por encoders es 0,015 mm. Dado que en cerrado los encoders convergen a la misma posición articular en cada llegada, lo más sencillo es atribuir esa dispersión a la medición óptica y a la vibración residual en el punto, no a una pérdida de repetibilidad del robot. Aun así, lo que el artículo puede afirmar es que la repetibilidad por cámara en cerrado es del orden de décimas de milímetro, y que la mejora clara es la exactitud.
+
+**Relación cámara–robot entre sesiones.** Al inicio de cada sesión se comprueban 5 puntos y se mide un sesgo de traslación de 1,5 mm (sesión 1) y 2,0 mm (sesión 2, con 1,2–2,8 mm entre tramos). Se corrige restando esa traslación a la lectura de la cámara (residuo ≈ 0,2–0,3 mm) y se declara. La causa no está identificada: no es la exposición automática (probado con exposición fija) y no depende del orden de las corridas. La sesión 2 en cerrado da un contorno por cámara algo menor que la 1 (1,27 frente a 1,49 mm; Mann–Whitney p = 0,003, es decir, una probabilidad del 0,3 % de ver una diferencia así si ambas sesiones fueran la misma población) y no en abierto (p = 0,23); la diferencia es de 0,2 mm, mucho menor que el efecto del modo (≈ 0,8 mm por cámara), y es compatible con un residuo de la corrección de traslación, aunque no se ha probado.
+
+**Limitaciones.**
+- Un solo robot y dos sesiones; no se prueban cargas (el robot no está pensado para masas) ni la aceleración como factor.
+- Retardo cámara–encoders estimado por correlación (≈ 0,173 s), sin LED de sincronía; no afecta al error de contorno pero sí a la comparación punto a punto.
+- Ángulo de HOME del código (34,77°) frente a ≈ 33,98° medido en el motor 1; las 512 corridas usan 34,77° y el ángulo de M2 y M3 se tomó como establecido por la geometría.
+- Umbral de seguridad de 80 cuentas solo en la prueba 04 en abierto (la discrepancia del M2 llega a 40 según la postura) y 200 en la 03.
+- En la prueba 03 se subieron los límites del controlador (`vmax` 5000 cuentas/s, `slew` 110 000 cuentas/s²) y `MAX_SPS` a 15 000; a 950 mm/s la referencia excedió el margen y no se ejecutó.
+- Con n = 3 por celda las comparaciones entre velocidades de las pruebas 02–04 son descriptivas.
+- Corridas en cerrado a alta velocidad pierden más cuadros (hasta 14 % en una corrida de la 03).
+
+## 5. Conclusiones
+1. En el robot probado, los encoders reducen el error de posición del efector de 2,2 a 0,23 mm (por cámara) y el de contorno medido por encoders de 1,40 a 0,20 mm; la deriva en 20 vueltas desaparece.
+2. En abierto el error es un desfase sistemático del motor 2 independiente de la velocidad; no hubo pérdida de pasos hasta 900 mm/s.
+3. A velocidades altas la cámara estándar mide peor, igual en ambos modos; el diagnóstico completo de la brecha exigiría exposición fija o paradas controladas.
+4. Para una plataforma de bajo costo, el lazo cerrado con kpp = 10 s⁻¹ basta; ganancias mayores (≥ 20 s⁻¹) excitan la resonancia rotor–brazo de 17 Hz.
+
+## Referencias
+- Clavel, R. (1988). Delta, a fast robot with parallel geometry. *Proc. 18th International Symposium on Industrial Robots*, Lausanne, 91–100.
+- ISO 9283:1998. *Manipulating industrial robots — Performance criteria and related test methods*.
+- Merlet, J.-P. (2006). *Parallel Robots* (2.ª ed.). Springer.
+- *(Faltan por añadir: literatura sobre motores paso a paso en lazo cerrado y calibración de robots paralelos con visión.)*
