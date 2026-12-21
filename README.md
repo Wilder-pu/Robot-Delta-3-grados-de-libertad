@@ -1,36 +1,73 @@
 # Robot delta: ¿los encoders mejoran la precisión real del efector? (Artículo 1)
 
-Lazo abierto (paso a paso) frente a lazo cerrado con encoders en un robot delta de 3 GDL: Raspberry Pi 5 + STM32F407 (F4VE),
-drivers DM556, motores NEMA 23, encoders de 8000 cuentas/vuelta, IMU BNO055 y cámara USB como verdad de campo.
+Este repositorio reúne las pruebas, los datos y los resultados de un estudio que compara dos formas de mover un robot delta de 3 grados de libertad: **lazo abierto** (se mandan pasos a los motores y se confía en que se cumplen) y **lazo cerrado** (los encoders de cada motor corrigen la posición). La pregunta es si cerrar el lazo mejora la precisión que realmente tiene el efector, medida con una cámara independiente.
 
-> Estado (20/12/2026): base común, controlador congelado y Fase 3 completas (512 corridas, 2 sesiones). Análisis preliminar en `analisis/salida/RESULTADOS.md`. Pendientes: ficha 0.5, sincronía LED 0.2, brecha cámara–encoders, Fase 4.
-> Lo medido antes está en `archivo_previo/` (no se versiona).
+## Plataforma
+| Elemento | Detalle |
+|---|---|
+| Robot | Delta de 3 GDL; recorrido de cada brazo ≈ 30°; trabajo a z = −350 mm |
+| Cómputo | Raspberry Pi 5 (trayectorias, registro, cámara) y STM32F407 «F4VE» (genera los pulsos y corre el lazo de control) |
+| Actuación | 3 motores NEMA 23 con drivers DM556 a 25 000 pulsos/vuelta |
+| Medición propia | Encoders de 8000 cuentas/vuelta (≈ 0,32 cuentas por paso); IMU BNO055 en el efector |
+| Medición independiente | Cámara USB 1080p a 30 fps que sigue un cuadrado negro de 10 mm en el efector; incertidumbre en reposo 0,016 mm RMS |
+
+## Método
+- **Controlador de lazo cerrado diseñado de cero** a partir de la identificación de los motores (ganancia, retardo, zona muerta, resonancia rotor–brazo de ≈ 17 Hz) y congelado antes de medir, con huellas SHA-256 del código (`protocolo/`, `00_base_comun/controlador/`).
+- **Plan de corridas congelado** y orden aleatorio con semilla fija. Homing antes de cada corrida. Una carpeta por corrida con formato único: referencia, pasos mandados, encoders, error de seguimiento y posición de la cámara.
+- **Doble medición:** el error se calcula con los encoders (lo que el robot «cree») y con la cámara (lo que realmente ocurre). La diferencia entre ambos es la brecha que el estudio cuantifica.
+- **Seguridad de la prueba:** si la discrepancia pasos–encoder supera 40 cuentas la sesión se detiene (80 solo en la prueba 04 en lazo abierto). La pérdida de pasos se registra como resultado; no se corrige.
+
+## Pruebas
+| Carpeta | Prueba | Estado |
+|---|---|---|
+| `00_base_comun/` | Calibración de cámara, espacio de trabajo, ruido, PPR del encoder, homing, identificación, controlador, ficha de la plataforma | Hecha salvo sincronía por LED y ficha parcial |
+| `01_figuras_abierto_vs_cerrado/` | Círculo, cuadrado, hexágono y estrella a 100–450 mm/s, 2 modos, 4 réplicas, 2 sesiones (512 corridas) | Completa |
+| `02_pasos_perdidos_y_deriva/` | 20 vueltas seguidas, 2 modos × 2 velocidades × 3 réplicas (12 corridas) | Completa |
+| `03_estres_velocidad/` | Velocidad y aceleración hasta perder pasos | Pendiente |
+| `04_iso9283_punto_a_punto/` | 5 puntos × 30 llegadas, exactitud (AP) y repetibilidad (RP), 24 corridas | Completa |
+| `05_perturbacion/` | Empujón o masa colgada y recuperación | Pendiente |
+
+## Resultados
+Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/salida/RESULTADOS.md) y figuras en `analisis/salida/figuras/`. Son resultados preliminares: falta el análisis estadístico de las pruebas 02 y 04.
+
+**Figuras de contorno (512 corridas; error RMS del contorno).** El lazo cerrado reduce el error en todas las velocidades; la diferencia es significativa (Wilcoxon pareado, p < 1e-37).
+
+| Medida | Lazo abierto | Lazo cerrado | Reducción |
+|---|---|---|---|
+| Por encoders | 1,40 mm | 0,20 mm | 87 % |
+| Por cámara (error real) | 2,11 mm | 1,38 mm | 34 % |
+
+- En lazo abierto el error es sistemático (el motor 2 acumula ≈ 22 cuentas) y no depende de la velocidad.
+- En lazo cerrado los encoders ven 0,1–0,3 mm, pero la cámara ve un error que crece de 0,57 mm a 100 mm/s hasta 1,9 mm a 450 mm/s. Esa **brecha cámara–encoders** aún no tiene explicación y es el hallazgo principal a investigar.
+
+**Pasos perdidos en 20 vueltas (prueba 02).**
+
+| Modo | Velocidad | Deriva del motor 2 (cuentas/vuelta) | Desplazamiento visto por la cámara |
+|---|---|---|---|
+| Abierto | 300–450 mm/s | −0,25 a −0,43 | 2,0–2,2 mm |
+| Cerrado | 300–450 mm/s | ≈ 0 | 1,1–1,2 mm |
+
+**Exactitud y repetibilidad punto a punto (prueba 04, ISO 9283).**
+
+| Modo | AP (exactitud) | RP (repetibilidad) |
+|---|---|---|
+| Abierto | 1,8–3,3 mm, casi independiente de la velocidad | 0,25–0,43 mm (encoders), 0,05–0,17 mm (cámara) |
+| Cerrado | 0,01–0,03 mm (encoders), 0,07–0,52 mm (cámara) | 0,18–0,59 mm (cámara, del orden de su ruido en movimiento) |
+
+**Base común.** Identificación de los motores: sin pérdida de pasos hasta 7000 pasos/s, zona muerta ≈ 2 cuentas. El motor 2 tiene una ganancia 0,7–1,1 % mayor que los otros dos. El homing es repetible a ±1 cuenta (10 de 10 correctos).
+
+## Limitaciones conocidas
+- La relación cámara–robot se desplaza ≈ 1–2,7 mm entre sesiones, sin causa identificada; se corrige por traslación medida al inicio de cada prueba y se declara.
+- El ángulo de HOME del código (34,77°) difiere ≈ 0,8° del medido en el motor 1 (33,975°).
+- Falta el modelo exacto del motor y el hash del firmware en la ficha de la plataforma.
+- Los vídeos (`.avi`, ≈ 2 GB) no se versionan y quedan solo en la Raspberry.
 
 ## Estructura
 | Carpeta | Contenido |
 |---|---|
-| `codigo/` | Firmware (`delta_stm32f4ve.ino`), cinemática y enlace con la STM32, banco de pruebas (`PRUEBAS_CONTORLADORES/`), interfaz de pruebas (`interfaz_articulo1/`) y scripts (`pruebas/`). |
-| `00_base_comun/` | Calibración de la cámara vigente (`calibracion_camara/`), espacio de trabajo (`espacio_trabajo/`) y carpetas de las demás mediciones comunes (PPR, IMU, cinemática, homing, ficha). |
-| `01_` … `05_` | Pruebas del artículo (figuras abierto/cerrado, pasos perdidos, estrés de velocidad, ISO 9283, perturbación). |
-| `resultados/` | Salida de la interfaz (`Prueba#`); no se versiona. |
-| `analisis/` | Scripts del análisis. |
-| `protocolo/` | Plan de pruebas congelado y huellas SHA-256 del código. |
-| `documentos/`, `docs/` | Plan de artículos, cinemática, informes de sesión, pendientes heredados y notas de calibración. |
-| `archivo_previo/` | Resultados anteriores (local, ignorado por Git). |
-
-## Análisis de la Fase 3
-`python3 analisis/consolidar.py && python3 analisis/analisis.py` → tablas, ANOVA, Wilcoxon y figuras en `analisis/salida/`. Requiere `pandas scipy statsmodels matplotlib tabulate`.
-Los vídeos `.avi` (~2 GB) no se versionan (ver `.gitignore`); quedan solo en la Raspberry.
-
-## Cómo se usa
-1. Detener el visor web de la Raspberry: `sudo systemctl stop delta-rpi5`. Despejar la zona y tener el paro a mano.
-2. Interfaz: `cd codigo/interfaz_articulo1 && python3 app.py --puerto /dev/delta_stm32` (o `--puerto sim` para simular).
-3. Scripts por terminal (ver la cabecera de cada uno): `codigo/pruebas/` — `medir_altura_plano.py`, `capturar_plano.py`, `calibracion_xy.py`,
-   `verificar_trayectorias_camara.py`, `velocidad_maxima_camara.py` (+ `visor_vivo.py`).
-4. Dependencias: `pip install -r requirements.txt`.
-
-Notas de calibración: [docs/calibracion_camara.md](docs/calibracion_camara.md). Pendientes heredados: [docs/PENDIENTES_heredados.md](docs/PENDIENTES_heredados.md).
-
-## Seguridad
-Los scripts mueven el robot real. Homing intermitente conocido (M3): ver los pendientes. Los datos de la STM32 se pierden al cerrar el puerto
-(el cero de los encoders se vuelve a fijar en cada conexión).
+| `00_base_comun/` | Mediciones comunes y controlador congelado |
+| `01_` … `05_` | Pruebas del artículo (una carpeta por corrida) |
+| `analisis/` | Scripts de análisis y salidas (tablas, figuras) |
+| `protocolo/` | Planes de corridas congelados con su huella SHA-256 |
+| `codigo/` | Firmware, cinemática, enlace con la STM32 y scripts de prueba |
+| `docs/` | Plan del artículo, notas de calibración e informes de cada sesión (`docs/sesiones/`) |

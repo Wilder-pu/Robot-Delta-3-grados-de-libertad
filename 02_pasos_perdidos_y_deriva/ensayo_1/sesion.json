@@ -1,0 +1,48 @@
+{
+ "plan": "../../protocolo/plan_fase4_02_vueltas.csv",
+ "prueba": "02",
+ "ganancias": {
+  "kpp": 10.0,
+  "kdp": 0.0,
+  "kpv": 0.0,
+  "kiv": 0.0,
+  "alfa": 0.4,
+  "beta": 0.1,
+  "slew": 40000.0,
+  "vmax": 2500.0
+ },
+ "nota": "ensayo cerrado tras reinicio, motores frios",
+ "corridas": [
+  {
+   "id": "P02_002",
+   "estado": "completo",
+   "analisis": {
+    "vueltas": 20,
+    "e1_cuentas_vuelta0": 0.0,
+    "e1_cuentas_vuelta20": 0.0,
+    "deriva_e1_cuentas_por_vuelta": 0.0,
+    "e2_cuentas_vuelta0": 0.0,
+    "e2_cuentas_vuelta20": 0.0,
+    "deriva_e2_cuentas_por_vuelta": 0.005194805194805196,
+    "e3_cuentas_vuelta0": -1.0,
+    "e3_cuentas_vuelta20": 0.0,
+    "deriva_e3_cuentas_por_vuelta": 0.012987012987012995,
+    "deriva_fk_x_mm_por_vuelta": 0.0018701298701301575,
+    "desplazamiento_total_fk_x_mm": 0.14400000000000546,
+    "deriva_fk_y_mm_por_vuelta": -0.0014545454545454538,
+    "desplazamiento_total_fk_y_mm": -0.112,
+    "deriva_cam_x_mm_por_vuelta": 0.019798701298702186,
+    "desplazamiento_total_cam_x_mm": 0.41499999999999915,
+    "deriva_cam_y_mm_por_vuelta": 0.03142727272727271,
+    "desplazamiento_total_cam_y_mm": 0.4830000000000001,
+    "deteccion_fraccion": 0.9976,
+    "e_max_abs_cuentas": [
+     5.0,
+     5.0,
+     5.0
+    ]
+   }
+  }
+ ],
+ "terminado_utc": "2026-12-21T02:16:29.588771+00:00"
+}

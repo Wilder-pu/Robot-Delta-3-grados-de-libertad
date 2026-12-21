@@ -1,0 +1,9 @@
+{
+ "llegadas": 25,
+ "deteccion_fraccion": 0.9992,
+ "e_max_abs_cuentas": [
+  9.0,
+  26.0,
+  5.0
+ ]
+}
