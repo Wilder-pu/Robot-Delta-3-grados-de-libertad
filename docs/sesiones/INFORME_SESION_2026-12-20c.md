@@ -55,3 +55,11 @@ Leer este informe y `INFORME_SESION_2026-12-20b.md`. Los motores están apagados
 - Retardo cámara–encoders ≈ 0,173 s por estimación (sin LED): el usuario lo da por bueno; la 0.2 queda cerrada con ese método.
 - **Prueba 05 omitida:** el robot no está pensado para cargas; el estudio se limita a la precisión del movimiento. Queda fuera del artículo 1 (figura 7 también).
 - Pendiente de lo anterior: solo la 03 (MAX_SPS + firmware), si el usuario la quiere, y el análisis/redacción.
+
+## Prueba 03 (estrés de velocidad), réplica 1 — 21/12/2026
+- Firmware `codigo/firmware_03_maxsps/` (solo cambia MAX_SPS 8000 → 15000) cargado en la placa; **hay que recargar el original al terminar la 03** (`codigo/build/original_delta_stm32f4ve.bin`).
+- Plan congelado `protocolo/plan_fase4_03_estres.csv` (60 corridas: círculo R50 × 5 vueltas, 500–950 mm/s paso 50, 2 modos × 3 réplicas). Umbral 200 cuentas, ventana del firmware 300.
+- **Cambio declarado:** los límites del controlador congelado (vmax 2500 cuentas/s ≈ 480 mm/s, slew 40000) rechazan la referencia por encima de ~480 mm/s; solo en la 03 se subieron a vmax 5000 y slew 110000 (en `corrida_fase4.py`). Ganancias (kpp 10, etc.) sin cambio.
+- Réplica 1 (P03_001–020, `03_estres_velocidad/sesion_1/`): completas hasta **900 mm/s** (13 800 pasos/s). Sin pérdida de pasos en abierto: error máx. M2 23–27 cuentas (el desfase sistemático conocido, sin crecer con la velocidad), M1 10–15, M3 6–10; cerrado 5–12 cuentas. Deriva del M2 −0,5 a −1,2 cuentas/vuelta en abierto. Cámara 86–99,6 % de detección.
+- 950 mm/s (14 500 pasos/s) se rechazó antes de moverse (referencia > 0,93·vmax); la ley de tiempo pide 4652 cuentas/s y el firmware admite 4704. **El límite de pérdida de pasos no se alcanzó**: el tope lo pone el firmware/driver (25 000 pulsos/vuelta), no el motor.
+- Pendiente: réplicas 2 y 3 (P03_021–060) tras enfriar; decidir si se estresa por aceleración (cambios más bruscos) en lugar de velocidad.

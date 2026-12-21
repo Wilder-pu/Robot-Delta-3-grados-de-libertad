@@ -73,6 +73,8 @@ def main():
     if a.ids: filas = [f for f in filas if f["id"] in a.ids.split(",")]
     salida = Path(a.salida).resolve(); salida.mkdir(parents=True, exist_ok=True)
     gan = {k: v for k, v in json.loads(C.GAN.read_text()).items() if k != "nota"}; C.H7.update(gan)
+    if a.prueba == "03":   # estrés: los límites del controlador congelado (vmax 2500 cuentas/s ≈ 480 mm/s, slew 40000) impiden la referencia; se suben solo para la 03 (a declarar)
+        C.H7.update(vmax=5000, slew=110000); CM.LAZO["slew"] = (CM.LAZO["slew"][0], 1000, 110000); CM.LAZO["vmax"] = (CM.LAZO["vmax"][0], 500, 5000); gan = dict(gan, vmax=5000, slew=110000)
     import vision as V
     from plano_camara import ModeloXY
     cam = None
