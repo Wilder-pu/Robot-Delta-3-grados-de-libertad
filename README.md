@@ -28,7 +28,7 @@ Este repositorio reúne las pruebas, los datos y los resultados de un estudio qu
 | `05_perturbacion/` | Perturbación y recuperación | No se realiza: el estudio se limita a la precisión del movimiento |
 
 ## Resultados
-Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/salida/RESULTADOS.md) y figuras en `analisis/salida/figuras/`. Son resultados preliminares: falta el análisis estadístico de las pruebas 02 y 04.
+Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/salida/RESULTADOS.md) y figuras en `analisis/salida/figuras/`. Estadística completa de las pruebas 02, 03 y 04 en [`analisis/salida/RESULTADOS_FASE4.md`](analisis/salida/RESULTADOS_FASE4.md) y borrador de métodos y resultados en [`docs/BORRADOR_articulo1.md`](docs/BORRADOR_articulo1.md). Son resultados preliminares.
 
 **Figuras de contorno (512 corridas; error RMS del contorno).** El lazo cerrado reduce el error en todas las velocidades; la diferencia es significativa (Wilcoxon pareado, p < 1e-37).
 
@@ -55,6 +55,12 @@ Detalle y estadística completa en [`analisis/salida/RESULTADOS.md`](analisis/sa
 |---|---|---|
 | Abierto | 1,8–3,3 mm, casi independiente de la velocidad | 0,25–0,43 mm (encoders), 0,05–0,17 mm (cámara) |
 | Cerrado | 0,01–0,03 mm (encoders), 0,07–0,52 mm (cámara) | 0,18–0,59 mm (cámara, del orden de su ruido en movimiento) |
+
+**Figuras principales.** Trayectorias superpuestas (`fig1_trayectorias_superpuestas.png`), error en el tiempo (`fig2_error_vs_tiempo.png`), presupuesto de error (`fig8_presupuesto_error.png`), llegadas ISO 9283 (`fig6_iso9283_nubes.png`), pasos perdidos en 20 vueltas (`fig_02_pasos_perdidos_vs_vueltas.png`) y estrés de velocidad (`fig_03_estres_velocidad.png`), todas en `analisis/salida/figuras/`.
+
+![Trayectorias](analisis/salida/figuras/fig1_trayectorias_superpuestas.png)
+![Presupuesto de error](analisis/salida/figuras/fig8_presupuesto_error.png)
+![ISO 9283](analisis/salida/figuras/fig6_iso9283_nubes.png)
 
 **Base común.** Identificación de los motores: sin pérdida de pasos hasta 7000 pasos/s, zona muerta ≈ 2 cuentas. El motor 2 tiene una ganancia 0,7–1,1 % mayor que los otros dos. El homing es repetible a ±1 cuenta (10 de 10 correctos).
 

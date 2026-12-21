@@ -67,3 +67,10 @@ Leer este informe y `INFORME_SESION_2026-12-20b.md`. Los motores están apagados
 ## Prueba 03 completa (21/12/2026)
 Réplicas 2 y 3 (P03_021–060) hechas en ≈ 35 min. En total 54 corridas completas (27 por modo, 500–900 mm/s) y 6 a 950 mm/s rechazadas antes de moverse (margen del controlador). Error máximo: abierto 33 cuentas (M2), cerrado 12; sin pérdida de pasos. Motores apagados (`E 0`).
 **Pendiente inmediato: recargar el firmware original** (MAX_SPS 8000; el de la 03 sigue en la placa). Análisis estadístico de la 03 sin hacer.
+
+## Cierre del 21/12/2026
+- Firmware original recargado (`maxsps=8000` verificado). Estaba en `codigo/firmware_prueba_sinhoming/build/original_delta_stm32f4ve.bin`.
+- Análisis de las pruebas 02, 03 y 04 con estadística e IC (`analisis/fase4_estadistica.py` → `analisis/salida/RESULTADOS_FASE4.md`, tablas `fase4_*.csv`) y figuras 1, 2, 6, 8, `fig_02` y `fig_03`.
+- Hallazgo nuevo: en la 04 la repetibilidad del cerrado vista por la cámara (RP 0,18–0,59 mm) es peor que la del abierto (0,05–0,17 mm), aunque la exactitud mejora de 2,2 a 0,26 mm.
+- Borrador de métodos y resultados: `docs/BORRADOR_articulo1.md`.
+- Queda: causa de la brecha cámara–encoders y del corrimiento XY, figura 7 (omitida con la 05), revisión de `docs/PLAN_ARTICULO1.md`, redacción de introducción/discusión.
