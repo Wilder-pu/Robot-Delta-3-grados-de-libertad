@@ -1,6 +1,6 @@
 # Artículo 1 · Sesión del 14 de diciembre de 2026
 
-Documento para retomar el trabajo. Pregunta del artículo: ¿los encoders mejoran la precisión real del efector frente al lazo abierto, y en qué condiciones? El plan general está en [documentos/datos_a_recoger_por_articulo.md](documentos/datos_a_recoger_por_articulo.md) y los pendientes en [PENDIENTES.md](PENDIENTES.md).
+Documento para retomar el trabajo. Pregunta del artículo: ¿los encoders mejoran la precisión real del efector frente al lazo abierto, y en qué condiciones?
 
 ## Estado al cerrar la sesión
 
@@ -29,7 +29,7 @@ Documento para retomar el trabajo. Pregunta del artículo: ¿los encoders mejora
 
 ### Fase 1: exploración manual con los drivers deshabilitados y FK de los encoders
 
-Se hicieron dos sesiones de unos 2 minutos cada una, con 25 236 muestras a 100 Hz. Detalle en [RESULTADO_FASE1.md](00_base_comun/espacio_trabajo/RESULTADO_FASE1.md).
+Se hicieron dos sesiones de unos 2 minutos cada una, con 25 236 muestras a 100 Hz. Detalle en [RESULTADO_FASE1.md](../../00_base_comun/espacio_trabajo/RESULTADO_FASE1.md).
 
 - **Encoders íntegros.** Cada final de carrera se activó a mano con +6 a +18 cuentas, igual en las dos sesiones.
 - **Z alcanzado:** de −456 a −213 mm.
@@ -99,7 +99,7 @@ Los errores son entre la referencia y la FK de los encoders.
    El visor debe estar detenido: `sudo systemctl stop delta-rpi5` en una terminal real.
 2. **Revisar el final de carrera de M3 y el driver de M2.**
 3. **Completar la fase 2** con los círculos en z −350 y −425.
-4. **Corregir el software del banco para el artículo** (ver [PENDIENTES.md](PENDIENTES.md)):
+4. **Corregir el software del banco para el artículo**:
    - límites de velocidad y aceleración iguales en lazo abierto y cerrado;
    - modo de registro de pérdida de pasos;
    - trayectorias ISO 9283, de 20 vueltas y de perturbación;
